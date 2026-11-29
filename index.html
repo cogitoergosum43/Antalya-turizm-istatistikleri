@@ -403,13 +403,14 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
     <div class="m-ctrl">
       <div class="seg" role="group" aria-label="Dönem"><button data-k="per" data-v="k" aria-pressed="true">Ocak–Eylül</button><button data-k="per" data-v="a" aria-pressed="false">Eylül</button></div>
       <div class="seg" role="group" aria-label="Gösterge"><button data-k="met" data-v="5" aria-pressed="true">Geceleme</button><button data-k="met" data-v="2" aria-pressed="false">Tesise geliş</button></div>
-      <div class="seg" role="group" aria-label="Renk"><button data-k="mode" data-v="v" aria-pressed="true">Hacim</button><button data-k="mode" data-v="c" aria-pressed="false">Geçen yıla göre değişim</button></div>
+      <div class="seg" role="group" aria-label="Kim"><button data-k="kim" data-v="t" aria-pressed="true">Toplam</button><button data-k="kim" data-v="y" aria-pressed="false">Yabancı</button><button data-k="kim" data-v="i" aria-pressed="false">Yerli</button></div>
+      <div class="seg" role="group" aria-label="Renk"><button data-k="mode" data-v="v" aria-pressed="true">Sayı</button><button data-k="mode" data-v="c" aria-pressed="false">Geçen yıla göre değişim</button></div>
     </div>
     <div class="m-wrap">
       <div><svg class="m-svg" viewBox="15 140 1020 455" role="img" aria-label="Türkiye illeri konaklama haritası"></svg><div class="m-legend"></div></div>
       <div class="m-top"><h3></h3><ol></ol></div>
     </div>
-    <p class="m-note"><b>Not:</b> İl dağılımı, ziyaretçinin <b>konakladığı tesisin</b> bulunduğu ile göredir; 81 ilin tamamını kapsar ve yalnız Bakanlık belgeli tesisleri sayar. Tesise geliş kişi değil giriş olayıdır. Değişim, geçen yılın aynı dönemine göredir (Ocak–Eylül 2025 ya da Eylül 2025). İl sınırları: turkey-map-react (MIT lisansı).</p>
+    <p class="m-note"><b>Not:</b> İl dağılımı, ziyaretçinin <b>konakladığı tesisin</b> bulunduğu ile göredir; 81 ilin tamamını kapsar ve yalnız Bakanlık belgeli tesisleri sayar. <b>Toplam</b> yabancı ve yerli ziyaretçinin toplamıdır; <b>Yabancı</b> ve <b>Yerli</b> düğmeleri ikisini ayrı gösterir (ilin üzerine gelince üçü birden görünür). Tesise geliş kişi değil giriş olayıdır. Değişim, geçen yılın aynı dönemine göredir (Ocak–Eylül 2025 ya da Eylül 2025). İl sınırları: turkey-map-react (MIT lisansı).</p>
     <div class="m-tip" role="tooltip"></div>
   </section>
   <div class="bands">
@@ -845,18 +846,19 @@ const KONAK={"1":{"n":"Adana","a6":[7101,71722,78823,13487,113950,127437],"a5":[
 
   /* ---------- İllere göre konaklama haritası ---------- */
   var box = document.getElementById('harita'), msvg = box.querySelector('.m-svg'), mtip = box.querySelector('.m-tip');
-  var st = { per: 'k', met: 5, mode: 'v' }, paths = {};
+  var st = { per: 'k', met: 5, kim: 't', mode: 'v' }, paths = {};
   ILLER.forEach(function (c) { var pth = el('path', { d: c.d, tabindex: 0, 'aria-label': KONAK[c.p].n }, msvg); paths[c.p] = pth;
     pth.addEventListener('mousemove', function (e) { tipFor(c.p, e); }); pth.addEventListener('mouseleave', function () { mtip.classList.remove('show'); pth.classList.remove('sel'); });
     pth.addEventListener('click', function (e) { tipFor(c.p, e); }); pth.addEventListener('focus', function () { var b = pth.getBoundingClientRect(); tipFor(c.p, { clientX: b.left + b.width / 2, clientY: b.top + b.height / 2 }); }); pth.addEventListener('blur', function () { mtip.classList.remove('show'); }); });
   function val(p, yr) { var r = KONAK[p][(st.per === 'k' ? 'k' : 'a') + yr]; return r; }
-  function chg(p) { var a = val(p, 6)[st.met], b = val(p, 5)[st.met]; return b > 0 ? 100 * (a / b - 1) : null; }
-  var MET = { 5: 'Geceleme', 2: 'Tesise geliş' }, PER = { k: 'Ocak–Eylül', a: 'Eylül' };
+  function ix() { return (st.met === 5 ? 3 : 0) + { y: 0, i: 1, t: 2 }[st.kim]; }
+  function chg(p) { var a = val(p, 6)[ix()], b = val(p, 5)[ix()]; return b > 0 ? 100 * (a / b - 1) : null; }
+  var MET = { 5: 'Geceleme', 2: 'Tesise geliş' }, KIM = { t: '', y: ' · yabancı', i: ' · yerli' }, PER = { k: 'Ocak–Eylül', a: 'Eylül' };
   function tipFor(p, e) {
     var r6 = val(p, 6), r5 = val(p, 5), i0 = st.met === 5 ? 3 : 0, c = chg(p);
-    var h = '<b>' + KONAK[p].n + '</b> · ' + PER[st.per] + ' 2026<br>' + MET[st.met] + ': <b>' + nf(r6[st.met]) + '</b>';
-    h += '<br><span style="opacity:.85">yabancı ' + nf(r6[i0]) + ' · yerli ' + nf(r6[i0 + 1]) + '</span>';
-    if (c !== null) h += '<br>2025 aynı döneme göre <span class="' + (c >= 0 ? 'up' : 'dn') + '">' + (c >= 0 ? '▲ +' : '▼ ') + nf(c, 1) + '%</span> <span style="opacity:.75">(' + nf(r5[st.met]) + ')</span>';
+    var h = '<b>' + KONAK[p].n + '</b> · ' + PER[st.per] + ' 2026<br>' + MET[st.met] + ' (toplam): <b>' + nf(r6[i0 + 2]) + '</b>';
+    h += '<br><span style="opacity:.85">yabancı ' + nf(r6[i0]) + ' (%' + nf(r6[i0 + 2] ? 100 * r6[i0] / r6[i0 + 2] : 0, 1) + ') · yerli ' + nf(r6[i0 + 1]) + '</span>';
+    if (c !== null) h += '<br>' + (st.kim === 't' ? '' : (st.kim === 'y' ? 'Yabancı' : 'Yerli') + ', ') + '2025 aynı döneme göre <span class="' + (c >= 0 ? 'up' : 'dn') + '">' + (c >= 0 ? '▲ +' : '▼ ') + nf(c, 1) + '%</span> <span style="opacity:.75">(' + nf(r5[ix()]) + ')</span>';
     mtip.innerHTML = h; mtip.classList.add('show');
     var R = box.getBoundingClientRect(); mtip.style.left = Math.min(e.clientX - R.left + 14, R.width - 270) + 'px'; mtip.style.top = (e.clientY - R.top + 14) + 'px';
     Object.keys(paths).forEach(function (k) { paths[k].classList.toggle('sel', +k === p); });
@@ -864,17 +866,17 @@ const KONAK={"1":{"n":"Adana","a6":[7101,71722,78823,13487,113950,127437],"a5":[
   function paint() {
     var keys = Object.keys(KONAK), lg = box.querySelector('.m-legend');
     if (st.mode === 'v') {
-      var mx = Math.max.apply(null, keys.map(function (p) { return val(p, 6)[st.met]; })), lmx = Math.log10(mx + 1);
-      keys.forEach(function (p) { var v = val(p, 6)[st.met], t = v > 0 ? Math.log10(v + 1) / lmx : 0; paths[p].style.fill = v > 0 ? 'color-mix(in srgb, var(--ktb) ' + Math.round(8 + 92 * Math.pow(t, 2.2)) + '%, var(--panel))' : 'var(--bg)'; });
-      lg.innerHTML = '<span>az</span><span class="bar" style="background:linear-gradient(90deg,color-mix(in srgb,var(--ktb) 8%,var(--panel)),var(--ktb))"></span><span>çok</span><span>· ' + MET[st.met].toLowerCase() + ', logaritmik ölçek</span>';
+      var mx = Math.max.apply(null, keys.map(function (p) { return val(p, 6)[ix()]; })), lmx = Math.log10(mx + 1);
+      keys.forEach(function (p) { var v = val(p, 6)[ix()], t = v > 0 ? Math.log10(v + 1) / lmx : 0; paths[p].style.fill = v > 0 ? 'color-mix(in srgb, var(--ktb) ' + Math.round(8 + 92 * Math.pow(t, 2.2)) + '%, var(--panel))' : 'var(--bg)'; });
+      lg.innerHTML = '<span>az</span><span class="bar" style="background:linear-gradient(90deg,color-mix(in srgb,var(--ktb) 8%,var(--panel)),var(--ktb))"></span><span>çok</span><span>· ' + MET[st.met].toLowerCase() + KIM[st.kim] + ', logaritmik ölçek</span>';
     } else {
       keys.forEach(function (p) { var c = chg(p); if (c === null) { paths[p].style.fill = 'var(--bg)'; return; } var a = Math.min(Math.abs(c), 30) / 30; paths[p].style.fill = 'color-mix(in srgb, ' + (c >= 0 ? 'var(--pos)' : 'var(--neg)') + ' ' + Math.round(10 + 80 * a) + '%, var(--panel))'; });
-      lg.innerHTML = '<span style="color:var(--neg)">▼ %30+</span><span class="bar" style="background:linear-gradient(90deg,var(--neg),color-mix(in srgb,var(--neg) 10%,var(--panel)),color-mix(in srgb,var(--pos) 10%,var(--panel)),var(--pos))"></span><span style="color:var(--pos)">▲ %30+</span><span>· 2025 aynı döneme göre</span>';
+      lg.innerHTML = '<span style="color:var(--neg)">▼ %30+</span><span class="bar" style="background:linear-gradient(90deg,var(--neg),color-mix(in srgb,var(--neg) 10%,var(--panel)),color-mix(in srgb,var(--pos) 10%,var(--panel)),var(--pos))"></span><span style="color:var(--pos)">▲ %30+</span><span>· ' + MET[st.met].toLowerCase() + KIM[st.kim] + ', 2025 aynı döneme göre</span>';
     }
-    var top = keys.slice().sort(function (a, b) { return val(b, 6)[st.met] - val(a, 6)[st.met]; }).slice(0, 10);
-    var tot = keys.reduce(function (s, p) { return s + val(p, 6)[st.met]; }, 0);
-    box.querySelector('.m-top h3').textContent = 'En çok ' + MET[st.met].toLowerCase() + ' · ' + PER[st.per] + ' 2026';
-    box.querySelector('.m-top ol').innerHTML = top.map(function (p) { var c = chg(p); return '<li><span>' + KONAK[p].n + ' <small style="color:var(--muted)">%' + nf(100 * val(p, 6)[st.met] / tot, 1) + '</small></span><span class="' + (c >= 0 ? 'up' : 'dn') + '">' + (c === null ? '' : (c >= 0 ? '▲' : '▼') + nf(Math.abs(c), 1) + '%') + '</span></li>'; }).join('');
+    var top = keys.slice().sort(function (a, b) { return val(b, 6)[ix()] - val(a, 6)[ix()]; }).slice(0, 10);
+    var tot = keys.reduce(function (s, p) { return s + val(p, 6)[ix()]; }, 0);
+    box.querySelector('.m-top h3').textContent = 'En çok ' + MET[st.met].toLowerCase() + KIM[st.kim] + ' · ' + PER[st.per] + ' 2026';
+    box.querySelector('.m-top ol').innerHTML = top.map(function (p) { var c = chg(p); return '<li><span>' + KONAK[p].n + ' <small style="color:var(--muted)">%' + nf(100 * val(p, 6)[ix()] / tot, 1) + '</small></span><span class="' + (c >= 0 ? 'up' : 'dn') + '">' + (c === null ? '' : (c >= 0 ? '▲' : '▼') + nf(Math.abs(c), 1) + '%') + '</span></li>'; }).join('');
   }
   box.querySelectorAll('.seg button').forEach(function (b) { b.addEventListener('click', function () { var k = b.dataset.k; st[k] = k === 'met' ? +b.dataset.v : b.dataset.v; b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); mtip.classList.remove('show'); paint(); }); });
   paint();
