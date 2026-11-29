@@ -194,6 +194,7 @@ footer { color: var(--muted); font-size: 12.5px; padding-block: 18px 30px; borde
 .band-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--panel); }
 .band-grid > * { box-shadow: 0 0 0 1px var(--line); }
 .band-grid.two { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+@media (min-width: 1100px) { .band-grid.five { grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); } .band-grid.five > .wide2 { grid-column: auto; } }
 .band-grid > .stat { background: var(--panel); padding: 14px 18px; display: grid; gap: 6px; align-content: start; min-width: 0; }
 .stat.wide { grid-column: span 2; } .stat.wide2 { grid-column: span 2; }
 @media (max-width: 980px) { .band-grid, .band-grid.four, .band-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -275,6 +276,11 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
 .goals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 14px; }
 .gcard { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 10px; position: relative; }
 .gcard h3 { margin: 0; font-family: var(--f-head); font-size: 18px; color: var(--fg); }
+.tq-wrap { position: relative; margin: 14px 18px 0; }
+@media (max-width: 620px) { .tq-wrap { margin: 12px 10px 0; } }
+.tq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 14px; }
+.tq-legend .l-c { background: var(--tuik); }
+.tq-legend .l-q { background: color-mix(in srgb, var(--tuik) 42%, var(--panel)); }
 .gcard .sub { color: var(--muted); font-size: 12.5px; margin: 2px 0 6px; }
 .gcard svg { width: 100%; height: auto; display: block; overflow: visible; }
 .g-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); margin: 4px 0 2px; }
@@ -365,7 +371,7 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
   <div class="bands">
   <section class="band tuik" id="b-tuik">
     <div class="band-h"><h2>TÜİK Verileri</h2><span class="tag">Son veri: <b>III. çeyrek 2026</b> (Temmuz–Eylül) · <a href="https://veriportali.tuik.gov.tr/tr/press/58144">bülten</a></span></div>
-    <div class="band-grid four">
+    <div class="band-grid four five">
       <div class="stat wide2"><span class="lbl">Çıkış yapan ziyaretçi · Ocak–Eylül 2026</span>
         <div class="tot-top"><span class="big" data-n="48094150">48.094.150</span><span class="sub">toplam · 2025 aynı döneme göre <span class="chg down">▼ −2,2%</span></span></div>
         <div class="split3">
@@ -378,7 +384,15 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
       <div class="stat"><span class="lbl">Turizm geliri · III. çeyrek</span><span class="big"><span data-n="25.5" data-d="1">25,5</span> <small>milyar $</small></span><span class="sub">2025 III: 24,3 milyar $ <span class="chg up">▲ +5,0%</span></span></div>
       <div class="stat"><span class="lbl">Gecelik ortalama harcama · III. çeyrek</span><span class="big"><span data-n="107">107</span> <small>$</small></span><span class="sub">2025 III: 100 $ <span class="chg up">▲ +6,7%</span></span></div>
     </div>
-    <p class="band-note">Vatandaşlar toplamın içindedir; yabancı sayısı toplamdan vatandaş çıkarılarak bulunur. Kaynak: TÜİK, Çıkış Yapan Ziyaretçi Sayısı tablosu.</p>
+    <div class="tq-wrap">
+      <div class="tq-grid">
+        <div class="gcard tq" id="tq-gelir"><h3>Turizm geliri · son 3 yıl</h3><p class="sub">milyar $ · yılbaşından son çeyreğe toplam ve yalnız son çeyrek</p><svg role="img" aria-label="TÜİK turizm geliri, son 3 yıl, dönem toplamı ve son çeyrek"></svg></div>
+        <div class="gcard tq" id="tq-ziy"><h3>Çıkış yapan ziyaretçi · son 3 yıl</h3><p class="sub">milyon kişi · yabancı + yurt dışında ikamet eden vatandaş</p><svg role="img" aria-label="TÜİK çıkış yapan ziyaretçi, son 3 yıl, dönem toplamı ve son çeyrek"></svg></div>
+      </div>
+      <div class="g-legend tq-legend"><span><i class="l-c"></i><span class="tq-lc">Ocak–Eylül</span></span><span><i class="l-q"></i><span class="tq-lq">III. çeyrek</span></span><span>· yüzdeler bir önceki yılın aynı dönemine göre</span></div>
+      <div class="g-tip" role="tooltip"></div>
+    </div>
+    <p class="band-note">Vatandaşlar toplamın içindedir; yabancı sayısı toplamdan vatandaş çıkarılarak bulunur. Grafikler çeyreklik tablolardan (2026 II. çeyrek revize): Turizm Geliri ve Kişi Başı Ortalama Harcama · Çıkış Yapan Ziyaretçi Sayısı. Kaynak: TÜİK.</p>
   </section>
   <section class="band ktb" id="b-sinir">
     <div class="band-h"><h2>Sınır İstatistikleri</h2><span class="tag">Son veri: <b>Eylül 2026</b> · <a href="https://yigm.ktb.gov.tr/Eklenti/153006,eylul-2026-haber-bultenixls.xls?0">bülten</a></span></div>
@@ -840,6 +854,45 @@ const KONAK={"1":{"n":"Adana","a6":[7101,71722,78823,13487,113950,127437],"a5":[
     el('line', { x1: L, x2: W - 6, y1: Y(0), y2: Y(0), stroke: 'var(--muted)', 'stroke-width': 1 }, svg);
   }
   ['g-gelir', 'g-ziy'].forEach(goal);
+
+  /* ---------- TÜİK son 3 yıl: dönem toplamı ve son çeyrek ---------- */
+  // Çeyreklik değerler (TÜİK tabloları). Yeni çeyrek gelince yalnız ilgili diziye sayı eklenir.
+  var TQ = {
+    'tq-gelir': { u: 'mlr $', k: 1e6, v: { 2023: [8450781, 13440175, 22502131, 12046525], 2024: [8947889, 15018943, 23348551, 13788036], 2025: [9493717, 16284322, 24300868, 15151842], 2026: [9880838, 15871081, 25526218] } },
+    'tq-ziy': { u: 'mn', k: 1e6, v: { 2023: [8181566, 13995495, 22428234, 12472145], 2024: [9010090, 16097884, 23206579, 13917894], 2025: [9121152, 16412168, 23639736, 14744001], 2026: [9258129, 15581014, 23255007] } }
+  };
+  var QN = ['I.', 'II.', 'III.', 'IV.'], QM = ['Mart', 'Haziran', 'Eylül', 'Aralık'];
+  function tq(id) {
+    var c = TQ[id], card = document.getElementById(id), svg = card.querySelector('svg'), wrap = card.closest('.tq-wrap'), tip = wrap.querySelector('.g-tip');
+    var yrs = Object.keys(c.v).map(Number).sort().slice(-3), last = yrs[yrs.length - 1], n = c.v[last].length;
+    var lc = n === 4 ? 'Yıllık' : 'Ocak–' + QM[n - 1], lq = QN[n - 1] + ' çeyrek';
+    wrap.querySelector('.tq-lc').textContent = lc; wrap.querySelector('.tq-lq').textContent = lq;
+    var cum = function (y) { return c.v[y].slice(0, n).reduce(function (a, b) { return a + b; }, 0) / c.k; }, qv = function (y) { return c.v[y][n - 1] / c.k; };
+    var W = Math.max(330, Math.min(560, (card.clientWidth || 520) - 32)), H = W < 420 ? 260 : 240, L = 30, B = 34, T = 44, ph = H - B - T;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var mx = Math.ceil(Math.max.apply(null, yrs.map(cum)) / 10) * 10 + 5, Y = function (v) { return T + ph - v / mx * ph; };
+    for (var t = 0; t <= mx; t += 20) { el('line', { x1: L, x2: W - 6, y1: Y(t), y2: Y(t), stroke: 'var(--line)', 'stroke-width': 1 }, svg); var tx = el('text', { x: L - 6, y: Y(t) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--muted)' }, svg); tx.textContent = t; }
+    var gw = (W - L - 10) / yrs.length, bw = Math.min(46, gw / 3.2), gap = 8;
+    function show(ev, html) { tip.innerHTML = html; tip.classList.add('show'); var r = wrap.getBoundingClientRect(); tip.style.left = Math.min((ev.clientX || 0) - r.left + 12, r.width - 270) + 'px'; tip.style.top = ((ev.clientY || 0) - r.top + 12) + 'px'; }
+    function hide() { tip.classList.remove('show'); }
+    function pct(a, b) { var p = 100 * (a / b - 1); return { t: (p >= 0 ? '▲ +' : '▼ ') + nf(p, 1).replace('-', '−') + '%', ok: p >= 0 }; }
+    yrs.forEach(function (y, i) {
+      var x0 = L + 10 + i * gw + (gw - (2 * bw + gap)) / 2, xs = [x0, x0 + bw + gap];
+      var yt = el('text', { x: x0 + bw + gap / 2, y: H - 12, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 600, fill: 'var(--fg)' }, svg); yt.textContent = y;
+      [[cum(y), c.v[y - 1] ? cum(y - 1) : null, lc, 'var(--tuik)'], [qv(y), c.v[y - 1] ? qv(y - 1) : null, lq, 'color-mix(in srgb, var(--tuik) 42%, var(--panel))']].forEach(function (b, j) {
+        var v = b[0], x = xs[j], prev = c.v[y - 1] ? b[1] : null;
+        el('rect', { x: x, y: Y(v), width: bw, height: Y(0) - Y(v), rx: 3, fill: b[3], 'class': 'gbar', style: 'transition-delay:' + (i * .15 + j * .2) + 's' }, svg);
+        var tl = el('text', { x: x + bw / 2, y: Y(v) - 6, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: 'var(--fg)', 'class': 'g-lbl' }, svg); tl.textContent = nf(v, 1);
+        var h = '<b>' + b[2] + ' ' + y + ': ' + nf(v, 2) + ' ' + c.u + '</b>';
+        if (prev) { var p = pct(v, prev); var pt = el('text', { x: x + bw / 2, y: Y(v) - 21, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: p.ok ? 'var(--pos)' : 'var(--neg)', 'class': 'g-badge' }, svg); pt.textContent = p.t; h += '<br>' + (y - 1) + ' aynı dönem: ' + nf(prev, 2) + ' ' + c.u + ' <span class="' + (p.ok ? 'up' : 'dn') + '">' + p.t + '</span>'; }
+        var r = el('rect', { x: x - 3, y: Y(v) - 26, width: bw + 6, height: Y(0) - Y(v) + 26, fill: 'transparent', tabindex: 0, 'class': 'g-hit' }, svg);
+        r.addEventListener('mousemove', function (e) { show(e, h); }); r.addEventListener('mouseleave', hide); r.addEventListener('click', function (e) { show(e, h); });
+        r.addEventListener('focus', function () { var bb = r.getBoundingClientRect(); show({ clientX: bb.left, clientY: bb.top }, h); }); r.addEventListener('blur', hide);
+      });
+    });
+    el('line', { x1: L, x2: W - 6, y1: Y(0), y2: Y(0), stroke: 'var(--muted)', 'stroke-width': 1 }, svg);
+  }
+  ['tq-gelir', 'tq-ziy'].forEach(tq);
   var cards = document.querySelectorAll('.gcard');
   if (reduce || !('IntersectionObserver' in window)) cards.forEach(function (c) { c.classList.add('on'); });
   else { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, { threshold: .35 }); cards.forEach(function (c) { io.observe(c); }); }
@@ -880,7 +933,7 @@ const KONAK={"1":{"n":"Adana","a6":[7101,71722,78823,13487,113950,127437],"a5":[
   }
   box.querySelectorAll('.seg button').forEach(function (b) { b.addEventListener('click', function () { var k = b.dataset.k; st[k] = k === 'met' ? +b.dataset.v : b.dataset.v; b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); mtip.classList.remove('show'); paint(); }); });
   paint();
-  document.addEventListener('click', function (e) { if (!e.target.closest('.m-svg') && !e.target.closest('.g-hit')) { mtip.classList.remove('show'); var gt = document.querySelector('.g-tip'); if (gt) gt.classList.remove('show'); } });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.m-svg') && !e.target.closest('.g-hit')) { mtip.classList.remove('show'); document.querySelectorAll('.g-tip').forEach(function (gt) { gt.classList.remove('show'); }); } });
 })();
 
 </script>
