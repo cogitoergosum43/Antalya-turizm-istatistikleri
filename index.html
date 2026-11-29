@@ -205,6 +205,10 @@ footer { color: var(--muted); font-size: 12.5px; padding-block: 18px 30px; borde
 .stat .sub { font-size: 13px; color: var(--muted); }
 .split3 { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 10px; align-items: start; }
 .split3 .op { font-family: var(--f-head); font-size: 26px; color: var(--muted); padding-top: 2px; }
+.tot-top { display: grid; gap: 2px; padding-bottom: 8px; border-bottom: 1px dashed var(--line); margin-bottom: 2px; }
+.tot-top .big { font-size: clamp(34px, 3.8vw, 44px); }
+.band-grid.one { grid-template-columns: 1fr; }
+.band-grid.one .bars { max-width: 760px; }
 .tot { font-family: var(--f-head); font-size: 18px; border-top: 1px dashed var(--line); padding-top: 8px; }
 .tot b { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .diff { font-size: 13px; color: var(--muted); }
@@ -276,7 +280,6 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
 .g-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); margin: 4px 0 2px; }
 .g-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; }
 .g-legend .l-h { border: 1.5px dashed var(--muted); }
-.g-legend .l-9 { background: repeating-linear-gradient(135deg, var(--ktb) 0 3px, color-mix(in srgb, var(--ktb) 35%, var(--panel)) 3px 6px); }
 .g-legend .l-y { background: var(--ktb); }
 .gbar { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform .9s cubic-bezier(.2,.8,.2,1); }
 .gcard.on .gbar { transform: scaleY(1); }
@@ -337,11 +340,11 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
 <nav class="nav" aria-label="Bölümler">
   <div class="wrap">
     <a href="#hedef">Hedefler</a>
-    <a href="#b-hav" class="hav">Havalimanı</a>
     <a href="#b-tuik" class="tuik">TÜİK</a>
     <a href="#b-sinir">Sınır</a>
-    <a href="#b-konak">Konaklama</a>
     <a href="#harita">Harita</a>
+    <a href="#b-konak">Konaklama</a>
+    <a href="#b-hav" class="hav">Havalimanı</a>
     <a href="#tum">Tüm İstatistikler</a>
     <a href="#ek">Ek Tablolar</a>
     <a href="#notlar">Notlar</a>
@@ -355,30 +358,22 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
       <div class="gcard" id="g-gelir"><h3>Turizm geliri</h3><p class="sub">milyar $</p><svg role="img" aria-label="Turizm geliri hedef ve gerçekleşme grafiği"></svg></div>
       <div class="gcard" id="g-ziy"><h3>Ziyaretçi sayısı</h3><p class="sub">milyon kişi · yabancı + yurt dışında ikamet eden vatandaş</p><svg role="img" aria-label="Ziyaretçi sayısı hedef ve gerçekleşme grafiği"></svg></div>
     </div>
-    <div class="g-legend"><span><i class="l-h"></i>Yıl hedefi</span><span><i class="l-9"></i>İlk 9 ay gerçekleşen</span><span><i class="l-y"></i>Yıl sonu gerçekleşen</span><span style="color:var(--pos)">▲ hedefin üstü</span><span style="color:var(--neg)">▼ hedefin altı</span></div>
+    <div class="g-legend"><span><i class="l-h"></i>Yıl hedefi</span><span><i class="l-y"></i>Yıl sonu gerçekleşen</span><span style="color:var(--pos)">▲ hedefin üstü</span><span style="color:var(--neg)">▼ hedefin altı</span></div>
     <p class="g-foot">Gerçekleşenler TÜİK Turizm İstatistikleri'nden (çeyreklik; ziyaretçi = çıkış yapan ziyaretçi). Bakanlık kendi açıklamalarında ziyaretçi için Sınır İstatistikleri'ni kullanır; yıllık fark çok küçüktür (2025: KTB 63,94 mn · TÜİK 63,92 mn). Hedefler yıl başında açıklanan ilk değerdir; yıl içindeki revizyon ve OVP hedefi işaret olarak gösterilir. 2026 için ziyaretçi hedefi açıklanmamıştır. Hedef kaynakları <a href="#hedef-kaynak">Notlar</a> bölümündedir.</p>
     <div class="g-tip" role="tooltip"></div>
   </section>
   <div class="bands">
-  <section class="band hav" id="b-hav">
-    <div class="band-h"><h2>Antalya Havalimanı Verileri</h2><span class="tag">Son veri: <b>Ekim 2026</b> · <a href="https://www.antalyahavalimani.gov.tr/kurumlar/antalyahavalimani.gov.tr/2026/2026-yili-EKIM--web-sayfasi.pdf">kaynak PDF</a></span></div>
-    <div class="band-grid">
-      <div class="stat"><span class="lbl">Dış hattan gelen yolcu · Ekim</span><span class="big" data-n="1975277">1.975.277</span><span class="sub">Ekim 2025: 2.155.231 <span class="chg down">▼ −8,3%</span></span></div>
-      <div class="stat"><span class="lbl">Dış hattan gelen yolcu · Ocak–Ekim</span><span class="big" data-n="14993854">14.993.854</span><span class="sub">Ocak–Ekim 2025: 15.918.756 <span class="chg down">▼ −5,8%</span></span></div>
-      <div class="stat wide"><span class="lbl">İlk 5 milliyet · Ocak–Ekim 2026 (değişim 2025'e göre)</span><ul class="bars"><li><span class="nm">Rusya</span><span class="bar"><i style="--w:100.0%"></i></span><span class="nv">3,77 mn</span><span class="chg down">▼ −1,2%</span></li><li><span class="nm">Almanya</span><span class="bar"><i style="--w:82.1%"></i></span><span class="nv">3,10 mn</span><span class="chg down">▼ −6,7%</span></li><li><span class="nm">İngiltere</span><span class="bar"><i style="--w:34.0%"></i></span><span class="nv">1,28 mn</span><span class="chg down">▼ −11,7%</span></li><li><span class="nm">Polonya</span><span class="bar"><i style="--w:31.2%"></i></span><span class="nv">1,18 mn</span><span class="chg down">▼ −5,5%</span></li><li><span class="nm">Ukrayna</span><span class="bar"><i style="--w:11.5%"></i></span><span class="nv">0,43 mn</span><span class="chg up">▲ +5,7%</span></li></ul></div>
-    </div>
-    <p class="band-note">T.C. vatandaşları dahil · yalnız Antalya Havalimanı (Gazipaşa hariç).</p>
-  </section>
   <section class="band tuik" id="b-tuik">
     <div class="band-h"><h2>TÜİK Verileri</h2><span class="tag">Son veri: <b>III. çeyrek 2026</b> (Temmuz–Eylül) · <a href="https://veriportali.tuik.gov.tr/tr/press/58144">bülten</a></span></div>
     <div class="band-grid four">
       <div class="stat wide2"><span class="lbl">Çıkış yapan ziyaretçi · Ocak–Eylül 2026</span>
+        <div class="tot-top"><span class="big" data-n="48094150">48.094.150</span><span class="sub">toplam · 2025 aynı döneme göre <span class="chg down">▼ −2,2%</span></span></div>
         <div class="split3">
           <div><span class="mid" data-n="40031113">40.031.113</span><span class="sub">Yabancı · %83,2 <span class="chg down">▼ −2,0%</span></span></div>
           <div class="op">+</div>
           <div><span class="mid" data-n="8063037">8.063.037</span><span class="sub">Yurt dışında ikamet eden vatandaş · %16,8 <span class="chg down">▼ −3,3%</span></span></div>
         </div>
-        <div class="tot">= <b data-n="48094150">48.094.150</b> toplam <span class="chg down">▼ −2,2%</span></div></div>
+        </div>
       <div class="stat"><span class="lbl">Çıkış yapan ziyaretçi · III. çeyrek</span><span class="big" data-n="23255007">23.255.007</span><span class="sub">2025 III: 23.639.736 <span class="chg down">▼ −1,6%</span></span></div>
       <div class="stat"><span class="lbl">Turizm geliri · III. çeyrek</span><span class="big"><span data-n="25.5" data-d="1">25,5</span> <small>milyar $</small></span><span class="sub">2025 III: 24,3 milyar $ <span class="chg up">▲ +5,0%</span></span></div>
       <div class="stat"><span class="lbl">Gecelik ortalama harcama · III. çeyrek</span><span class="big"><span data-n="107">107</span> <small>$</small></span><span class="sub">2025 III: 100 $ <span class="chg up">▲ +6,7%</span></span></div>
@@ -389,26 +384,17 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
     <div class="band-h"><h2>Sınır İstatistikleri</h2><span class="tag">Son veri: <b>Eylül 2026</b> · <a href="https://yigm.ktb.gov.tr/Eklenti/153006,eylul-2026-haber-bultenixls.xls?0">bülten</a></span></div>
     <div class="band-grid four">
       <div class="stat wide2"><span class="lbl">Gelen ziyaretçi · Ocak–Eylül 2026</span>
+        <div class="tot-top"><span class="big" data-n="49132062">49.132.062</span><span class="sub">toplam · 2025 aynı döneme göre <span class="chg down">▼ −1,7%</span></span></div>
         <div class="split3">
           <div><span class="mid" data-n="40938498">40.938.498</span><span class="sub">Yabancı · %83,3 <span class="chg down">▼ −1,5%</span></span></div>
           <div class="op">+</div>
           <div><span class="mid" data-n="8193564">8.193.564</span><span class="sub">Yurt dışında ikamet eden vatandaş · %16,7 <span class="chg down">▼ −2,7%</span></span></div>
         </div>
-        <div class="tot">= <b data-n="49132062">49.132.062</b> toplam <span class="chg down">▼ −1,7%</span></div>
+        
         <div class="diff">TÜİK ile fark: <b>1.037.912</b> kişi (yabancı 907.385 · vatandaş 130.527) · <a href="#neden-farkli">Neden farklı?</a></div></div>
       <div class="stat"><span class="lbl">Yabancı ziyaretçi · Ocak–Eylül, ilk 5</span><table class="mini"><thead><tr><th></th><th>2026</th><th>2025’e göre</th></tr></thead><tbody><tr class=""><td>Rusya</td><td>5,70 mn</td><td class=up>+3,1%</td></tr><tr class=""><td>Almanya</td><td>5,17 mn</td><td class=down>−0,9%</td></tr><tr class=""><td>İngiltere</td><td>3,20 mn</td><td class=down>−9,8%</td></tr><tr class=""><td>İran</td><td>2,31 mn</td><td class=up>+0,9%</td></tr><tr class=""><td>Bulgaristan</td><td>2,01 mn</td><td class=down>−1,6%</td></tr><tr class="sub"><td>Diğer</td><td>22,57 mn</td><td class=down>−1,7%</td></tr><tr class="sum"><td>Toplam</td><td>40,94 mn</td><td class=down>−1,5%</td></tr></tbody></table></div>
       <div class="stat"><span class="lbl">Yabancı ziyaretçi · Eylül, ilk 5</span><table class="mini"><thead><tr><th></th><th>2026</th><th>2025’e göre</th></tr></thead><tbody><tr class=""><td>Rusya</td><td>0,98 mn</td><td class=up>+0,9%</td></tr><tr class=""><td>Almanya</td><td>0,78 mn</td><td class=down>−4,9%</td></tr><tr class=""><td>İngiltere</td><td>0,48 mn</td><td class=down>−10,9%</td></tr><tr class=""><td>İran</td><td>0,39 mn</td><td class=up>+16,1%</td></tr><tr class=""><td>Polonya</td><td>0,30 mn</td><td class=down>−0,9%</td></tr><tr class="sub"><td>Diğer</td><td>3,18 mn</td><td class=up>+2,0%</td></tr><tr class="sum"><td>Toplam</td><td>6,11 mn</td><td class=up>+0,4%</td></tr></tbody></table></div>
-      <div class="stat wide2"><span class="lbl">İllere göre gelen yabancı · Ocak–Eylül 2026 (sınır kapısının bulunduğu il, Türkiye içindeki pay)</span><ul class="bars"><li><span class="nm">İstanbul</span><span class="bar"><i style="--w:100.0%"></i></span><span class="nv">14,38 mn</span><span class="shr">%35,1</span></li><li><span class="nm">Antalya</span><span class="bar"><i style="--w:86.8%"></i></span><span class="nv">12,48 mn</span><span class="shr">%30,5</span></li><li><span class="nm">Muğla</span><span class="bar"><i style="--w:20.1%"></i></span><span class="nv">2,89 mn</span><span class="shr">%7,1</span></li><li><span class="nm">İzmir</span><span class="bar"><i style="--w:8.8%"></i></span><span class="nv">1,27 mn</span><span class="shr">%3,1</span></li><li><span class="nm">Aydın</span><span class="bar"><i style="--w:5.4%"></i></span><span class="nv">0,78 mn</span><span class="shr">%1,9</span></li></ul></div>
-    </div>
-  </section>
-  <section class="band ktb" id="b-konak">
-    <div class="band-h"><h2>Konaklama İstatistikleri</h2><span class="tag">Son veri: <b>Eylül 2026</b> · Türkiye, işletme ve basit belgeli tesisler</span></div>
-    <div class="band-grid two">
-      <div class="stat"><table class="mini wide"><thead><tr><th></th><th>Tesise geliş</th><th>Geceleme</th><th>Ort. kalış (gün)</th><th>Doluluk</th></tr></thead><tbody><tr><td>2024</td><td>83,24 mn</td><td>216,0 mn</td><td>2,60</td><td>%49,59</td></tr><tr><td>2025</td><td>98,98 mn</td><td>252,3 mn</td><td>2,55</td><td>%46,66</td></tr><tr><td>2025 Ocak–Eylül</td><td>74,80 mn</td><td>195,2 mn</td><td>2,61</td><td>%48,81</td></tr><tr><td>2026 Ocak–Eylül</td><td>84,38 mn</td><td>215,0 mn</td><td>2,55</td><td>%47,08</td></tr></tbody></table>
-        <p class="band-note"><b>Ocak–Eylül 2026</b> (2025 aynı döneme göre): geceleme <span class="chg up">▲ +10,2%</span> · tesise geliş <span class="chg up">▲ +12,8%</span></p></div>
-      <div class="stat"><span class="lbl">Yıllara göre tesise geliş ve geceleme, 2000–2025 (milyon)</span>
-        <div class="chart" id="konakChart" data-series='[[2000, 14041768, 39110248], [2001, 16073052, 48847812], [2002, 17680698, 58217743], [2003, 17368526, 56974519], [2004, 20662549, 67956116], [2005, 23294348, 74639458], [2006, 23413355, 67939058], [2008, 24923009, 77720083], [2009, 26526486, 82915574], [2010, 29753966, 98158007], [2011, 33614187, 106505481], [2012, 36183162, 121154085], [2013, 38281260, 122682482], [2014, 40901438, 130029917], [2015, 43359970, 133881306], [2016, 36945637, 112545478], [2017, 43047581, 116227696], [2018, 50344818, 144415267], [2019, 56114377, 159148984], [2020, 27166430, 64804422], [2021, 47281139, 123654711], [2022, 70242410, 185902110], [2023, 77298091, 203187830], [2024, 83243556, 216017715], [2025, 98981217, 252323483]]'></div>
-        <p class="band-note">2022'den itibaren basit belgeli tesisler de seride (kesikli çizgi). 2007 yılı bültende yok.</p></div>
+      
     </div>
   </section>
   </div>
@@ -426,6 +412,33 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
     <p class="m-note"><b>Not:</b> İl dağılımı, ziyaretçinin <b>konakladığı tesisin</b> bulunduğu ile göredir; 81 ilin tamamını kapsar ve yalnız Bakanlık belgeli tesisleri sayar. Tesise geliş kişi değil giriş olayıdır. Değişim, geçen yılın aynı dönemine göredir (Ocak–Eylül 2025 ya da Eylül 2025). İl sınırları: turkey-map-react (MIT lisansı).</p>
     <div class="m-tip" role="tooltip"></div>
   </section>
+  <div class="bands">
+  <section class="band ktb" id="b-il">
+    <div class="band-h"><h2>Sınır İstatistikleri · İllere Göre</h2><span class="tag">Son veri: <b>Eylül 2026</b> · <a href="https://yigm.ktb.gov.tr/Eklenti/153006,eylul-2026-haber-bultenixls.xls?0">bülten</a></span></div>
+    <div class="band-grid one">
+      <div class="stat"><span class="lbl">İllere göre gelen yabancı · Ocak–Eylül 2026 (sınır kapısının bulunduğu il, Türkiye içindeki pay)</span><ul class="bars"><li><span class="nm">İstanbul</span><span class="bar"><i style="--w:100.0%"></i></span><span class="nv">14,38 mn</span><span class="shr">%35,1</span></li><li><span class="nm">Antalya</span><span class="bar"><i style="--w:86.8%"></i></span><span class="nv">12,48 mn</span><span class="shr">%30,5</span></li><li><span class="nm">Muğla</span><span class="bar"><i style="--w:20.1%"></i></span><span class="nv">2,89 mn</span><span class="shr">%7,1</span></li><li><span class="nm">İzmir</span><span class="bar"><i style="--w:8.8%"></i></span><span class="nv">1,27 mn</span><span class="shr">%3,1</span></li><li><span class="nm">Aydın</span><span class="bar"><i style="--w:5.4%"></i></span><span class="nv">0,78 mn</span><span class="shr">%1,9</span></li></ul></div>
+    </div>
+  </section>
+  <section class="band ktb" id="b-konak">
+    <div class="band-h"><h2>Konaklama İstatistikleri</h2><span class="tag">Son veri: <b>Eylül 2026</b> · Türkiye, işletme ve basit belgeli tesisler</span></div>
+    <div class="band-grid two">
+      <div class="stat"><table class="mini wide"><thead><tr><th></th><th>Tesise geliş</th><th>Geceleme</th><th>Ort. kalış (gün)</th><th>Doluluk</th></tr></thead><tbody><tr><td>2024</td><td>83,24 mn</td><td>216,0 mn</td><td>2,60</td><td>%49,59</td></tr><tr><td>2025</td><td>98,98 mn</td><td>252,3 mn</td><td>2,55</td><td>%46,66</td></tr><tr><td>2025 Ocak–Eylül</td><td>74,80 mn</td><td>195,2 mn</td><td>2,61</td><td>%48,81</td></tr><tr><td>2026 Ocak–Eylül</td><td>84,38 mn</td><td>215,0 mn</td><td>2,55</td><td>%47,08</td></tr></tbody></table>
+        <p class="band-note"><b>Ocak–Eylül 2026</b> (2025 aynı döneme göre): geceleme <span class="chg up">▲ +10,2%</span> · tesise geliş <span class="chg up">▲ +12,8%</span></p></div>
+      <div class="stat"><span class="lbl">Yıllara göre tesise geliş ve geceleme, 2000–2025 (milyon)</span>
+        <div class="chart" id="konakChart" data-series='[[2000, 14041768, 39110248], [2001, 16073052, 48847812], [2002, 17680698, 58217743], [2003, 17368526, 56974519], [2004, 20662549, 67956116], [2005, 23294348, 74639458], [2006, 23413355, 67939058], [2008, 24923009, 77720083], [2009, 26526486, 82915574], [2010, 29753966, 98158007], [2011, 33614187, 106505481], [2012, 36183162, 121154085], [2013, 38281260, 122682482], [2014, 40901438, 130029917], [2015, 43359970, 133881306], [2016, 36945637, 112545478], [2017, 43047581, 116227696], [2018, 50344818, 144415267], [2019, 56114377, 159148984], [2020, 27166430, 64804422], [2021, 47281139, 123654711], [2022, 70242410, 185902110], [2023, 77298091, 203187830], [2024, 83243556, 216017715], [2025, 98981217, 252323483]]'></div>
+        <p class="band-note">2022'den itibaren basit belgeli tesisler de seride (kesikli çizgi). 2007 yılı bültende yok.</p></div>
+    </div>
+  </section>
+  <section class="band hav" id="b-hav">
+    <div class="band-h"><h2>Antalya Havalimanı Verileri</h2><span class="tag">Son veri: <b>Ekim 2026</b> · <a href="https://www.antalyahavalimani.gov.tr/kurumlar/antalyahavalimani.gov.tr/2026/2026-yili-EKIM--web-sayfasi.pdf">kaynak PDF</a></span></div>
+    <div class="band-grid">
+      <div class="stat"><span class="lbl">Dış hattan gelen yolcu · Ekim</span><span class="big" data-n="1975277">1.975.277</span><span class="sub">Ekim 2025: 2.155.231 <span class="chg down">▼ −8,3%</span></span></div>
+      <div class="stat"><span class="lbl">Dış hattan gelen yolcu · Ocak–Ekim</span><span class="big" data-n="14993854">14.993.854</span><span class="sub">Ocak–Ekim 2025: 15.918.756 <span class="chg down">▼ −5,8%</span></span></div>
+      <div class="stat wide"><span class="lbl">İlk 5 milliyet · Ocak–Ekim 2026 (değişim 2025'e göre)</span><ul class="bars"><li><span class="nm">Rusya</span><span class="bar"><i style="--w:100.0%"></i></span><span class="nv">3,77 mn</span><span class="chg down">▼ −1,2%</span></li><li><span class="nm">Almanya</span><span class="bar"><i style="--w:82.1%"></i></span><span class="nv">3,10 mn</span><span class="chg down">▼ −6,7%</span></li><li><span class="nm">İngiltere</span><span class="bar"><i style="--w:34.0%"></i></span><span class="nv">1,28 mn</span><span class="chg down">▼ −11,7%</span></li><li><span class="nm">Polonya</span><span class="bar"><i style="--w:31.2%"></i></span><span class="nv">1,18 mn</span><span class="chg down">▼ −5,5%</span></li><li><span class="nm">Ukrayna</span><span class="bar"><i style="--w:11.5%"></i></span><span class="nv">0,43 mn</span><span class="chg up">▲ +5,7%</span></li></ul></div>
+    </div>
+    <p class="band-note">T.C. vatandaşları dahil · yalnız Antalya Havalimanı (Gazipaşa hariç).</p>
+  </section>
+  </div>
 
   <h2 class="sec-title" id="tum">Tüm Turizm İstatistikleri ve İndirme Linkleri</h2>
   <p class="hint">Mavi-yeşil başlıklar Kültür ve Turizm Bakanlığı (yigm.ktb.gov.tr), lacivert Antalya Havalimanı, mavi TÜİK. Dosya adına tıklayınca dosya iner. Oklar dosyanın içinde ne olduğunu gösterir.</p>
@@ -786,22 +799,18 @@ const KONAK={"1":{"n":"Adana","a6":[7101,71722,78823,13487,113950,127437],"a5":[
     var tip = document.querySelector('.goals .g-tip');
     var W = Math.max(330, Math.min(560, (card.clientWidth || 520) - 32)), H = W < 420 ? 270 : 250, L = 30, B = 34, T = 40, ph = H - B - T;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    var mx = 0; c.yil.forEach(function (r) { mx = Math.max(mx, r.h || 0, r.g || 0, r.rev || 0, r.h9); });
+    var mx = 0; c.yil.forEach(function (r) { mx = Math.max(mx, r.h || 0, r.g || 0, r.rev || 0, r.h9 || 0); });
     mx = Math.ceil(mx / 10) * 10 + 5;
     var Y = function (v) { return T + ph - v / mx * ph; };
     for (var t = 0; t <= mx; t += 20) { el('line', { x1: L, x2: W - 6, y1: Y(t), y2: Y(t), stroke: 'var(--line)', 'stroke-width': 1 }, svg); var tx = el('text', { x: L - 6, y: Y(t) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--muted)' }, svg); tx.textContent = t; }
-    var defs = el('defs', {}, svg);
-    var pat = el('pattern', { id: id + '-hatch', width: 7, height: 7, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
-    el('rect', { width: 7, height: 7, fill: 'color-mix(in srgb, var(--ktb) 32%, var(--panel))' }, pat);
-    el('rect', { width: 3.2, height: 7, fill: 'var(--ktb)' }, pat);
-    var gw = (W - L - 10) / c.yil.length, bw = Math.min(34, gw / 4.2), gap = 6;
+    var gw = (W - L - 10) / c.yil.length, bw = Math.min(46, gw / 3.2), gap = 8;
     function show(ev, html) { tip.innerHTML = html; tip.classList.add('show'); var r = card.parentNode.parentNode.getBoundingClientRect(); var x = (ev.clientX || 0) - r.left + 12, y = (ev.clientY || 0) - r.top + 12; tip.style.left = Math.min(x, r.width - 270) + 'px'; tip.style.top = y + 'px'; }
     function hide() { tip.classList.remove('show'); }
     function hit(x, y, w, h, html) { var r = el('rect', { x: x - 3, y: y, width: w + 6, height: Math.max(h, 18), fill: 'transparent', tabindex: 0, 'class': 'g-hit' }, svg); r.addEventListener('mousemove', function (e) { show(e, html); }); r.addEventListener('mouseleave', hide); r.addEventListener('focus', function () { var b = r.getBoundingClientRect(); show({ clientX: b.left, clientY: b.top }, html); }); r.addEventListener('blur', hide); r.addEventListener('click', function (e) { show(e, html); }); }
     var f = function (v) { return nf(v, c.d) + ' ' + c.u; };
     c.yil.forEach(function (r, i) {
-      var x0 = L + 10 + i * gw + (gw - (3 * bw + 2 * gap)) / 2, xs = [x0, x0 + bw + gap, x0 + 2 * (bw + gap)];
-      var yr = el('text', { x: x0 + 1.5 * bw + gap, y: H - 12, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 600, fill: 'var(--fg)' }, svg); yr.textContent = r.y;
+      var x0 = L + 10 + i * gw + (gw - (2 * bw + gap)) / 2, xs = [x0, x0 + bw + gap];
+      var yr = el('text', { x: x0 + bw + gap / 2, y: H - 12, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 600, fill: 'var(--fg)' }, svg); yr.textContent = r.y;
       // hedef
       if (r.h) {
         el('rect', { x: xs[0], y: Y(r.h), width: bw, height: Y(0) - Y(r.h), rx: 3, fill: 'none', stroke: 'var(--muted)', 'stroke-width': 1.6, 'stroke-dasharray': '5 4', 'class': 'gbar', style: 'transition-delay:' + (i * .15) + 's' }, svg);
@@ -810,29 +819,21 @@ const KONAK={"1":{"n":"Adana","a6":[7101,71722,78823,13487,113950,127437],"a5":[
         hit(xs[0], Y(r.h), bw, Y(0) - Y(r.h), '<b>' + r.y + ' hedefi: ' + f(r.h) + '</b><br>' + r.hn + (r.revn ? '<br>' + r.revn : ''));
       } else {
         el('rect', { x: xs[0], y: Y(0) - 40, width: bw, height: 40, rx: 3, fill: 'none', stroke: 'var(--line)', 'stroke-width': 1.4, 'stroke-dasharray': '2 4' }, svg);
-        ['hedef', 'yok'].forEach(function (w, k) { var tq = el('text', { x: xs[0] + bw / 2, y: Y(0) - 60 + k * 12, 'text-anchor': 'middle', 'font-size': 10.5, fill: 'var(--muted)', 'class': 'g-lbl' }, svg); tq.textContent = w; });
+        ['hedef', 'açıklan-', 'madı'].forEach(function (w, k) { var tq = el('text', { x: xs[0] + bw / 2, y: Y(0) - 72 + k * 12, 'text-anchor': 'middle', 'font-size': 10.5, fill: 'var(--muted)', 'class': 'g-lbl' }, svg); tq.textContent = w; });
         hit(xs[0], Y(0) - 40, bw, 40, '<b>' + r.y + ' ziyaretçi hedefi açıklanmadı.</b><br>Bakan 30.01.2026 açıklamasında yalnız gelir hedefi verdi.');
       }
-      // 9 ay
-      el('rect', { x: xs[1], y: Y(r.h9), width: bw, height: Y(0) - Y(r.h9), rx: 3, fill: 'url(#' + id + '-hatch)', 'class': 'gbar', style: 'transition-delay:' + (i * .15 + .1) + 's' }, svg);
-      var t2 = el('text', { x: xs[1] + bw / 2, y: Y(r.h9) - 6, 'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--fg)', 'class': 'g-lbl' }, svg); t2.textContent = nf(r.h9, 1);
-      var prev = i > 0 ? c.yil[i - 1].h9 : null, h9html = '<b>' + r.y + ' ilk 9 ay: ' + f(r.h9) + '</b>';
-      if (r.h) h9html += '<br>Yıl hedefinin %' + nf(100 * r.h9 / r.h, 1) + '\'i';
-      if (prev) { var ch = 100 * (r.h9 / prev - 1); h9html += '<br>Geçen yılın ilk 9 ayına göre <span class="' + (ch >= 0 ? 'up' : 'dn') + '">' + (ch >= 0 ? '▲ +' : '▼ ') + nf(ch, 1) + '%</span>'; }
-      if (i > 0 && c.yil[i - 1].g && c.yil[i - 1].h9) h9html += '<br><span style="opacity:.8">' + c.yil[i - 1].y + '\'te ilk 9 ay, yıl sonunun %' + nf(100 * c.yil[i - 1].h9 / c.yil[i - 1].g, 0) + '\'iydi</span>';
-      hit(xs[1], Y(r.h9), bw, Y(0) - Y(r.h9), h9html);
       // yıl sonu
       if (r.g) {
-        el('rect', { x: xs[2], y: Y(r.g), width: bw, height: Y(0) - Y(r.g), rx: 3, fill: 'var(--ktb)', 'class': 'gbar', style: 'transition-delay:' + (i * .15 + .2) + 's' }, svg);
-        var t3 = el('text', { x: xs[2] + bw / 2, y: Y(r.g) - 6, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: 'var(--fg)', 'class': 'g-lbl' }, svg); t3.textContent = nf(r.g, 1);
+        el('rect', { x: xs[1], y: Y(r.g), width: bw, height: Y(0) - Y(r.g), rx: 3, fill: 'var(--ktb)', 'class': 'gbar', style: 'transition-delay:' + (i * .15 + .2) + 's' }, svg);
+        var t3 = el('text', { x: xs[1] + bw / 2, y: Y(r.g) - 6, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: 'var(--fg)', 'class': 'g-lbl' }, svg); t3.textContent = nf(r.g, 1);
         var gh = '<b>' + r.y + ' yıl sonu: ' + f(r.g) + '</b>';
-        if (r.h) { var dfx = r.g - r.h, ok = dfx >= 0; var bg = el('text', { x: xs[2] + bw / 2, y: Y(Math.max(r.g, r.h)) - 22, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: ok ? 'var(--pos)' : 'var(--neg)', 'class': 'g-badge' }, svg); bg.textContent = (ok ? '▲ +' : '▼ ') + nf(dfx, 1); gh += '<br>Hedefe göre <span class="' + (ok ? 'up' : 'dn') + '">' + (ok ? '▲ +' : '▼ ') + f(dfx) + '</span>'; if (r.rev) { var d2 = r.g - r.rev; gh += '<br>Revize hedefe (' + nf(r.rev, 0) + ') göre ' + (d2 >= 0 ? '▲ +' : '▼ ') + f(d2); } }
-        hit(xs[2], Y(r.g), bw, Y(0) - Y(r.g), gh + '<br><span style="opacity:.8">Kaynak: TÜİK</span>');
+        if (r.h) { var dfx = r.g - r.h, ok = dfx >= 0; var bg = el('text', { x: xs[1] + bw / 2, y: Y(Math.max(r.g, r.h)) - 22, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: ok ? 'var(--pos)' : 'var(--neg)', 'class': 'g-badge' }, svg); bg.textContent = (ok ? '▲ +' : '▼ ') + nf(dfx, 1); gh += '<br>Hedefe göre <span class="' + (ok ? 'up' : 'dn') + '">' + (ok ? '▲ +' : '▼ ') + f(dfx) + '</span>'; if (r.rev) { var d2 = r.g - r.rev; gh += '<br>Revize hedefe (' + nf(r.rev, 0) + ') göre ' + (d2 >= 0 ? '▲ +' : '▼ ') + f(d2); } }
+        hit(xs[1], Y(r.g), bw, Y(0) - Y(r.g), gh + '<br><span style="opacity:.8">Kaynak: TÜİK</span>');
       } else {
-        var gy = r.h ? Y(r.h) : Y(r.h9 * 1.25);
-        el('rect', { x: xs[2], y: gy, width: bw, height: Y(0) - gy, rx: 3, fill: 'none', stroke: 'var(--ktb)', 'stroke-width': 1.2, 'stroke-dasharray': '2 4', opacity: .7 }, svg);
-        var tw = el('text', { x: xs[2] + bw / 2, y: gy - 6, 'text-anchor': 'middle', 'font-size': 10.5, fill: 'var(--muted)', 'class': 'g-lbl' }, svg); tw.textContent = 'Ocak 2027';
-        hit(xs[2], gy, bw, Y(0) - gy, '<b>' + r.y + ' yıl sonu henüz açıklanmadı.</b><br>TÜİK IV. çeyrek bülteni: Ocak 2027 sonu');
+        var gy = r.h ? Y(r.h) : Y(r.h9 * 1.3);
+        el('rect', { x: xs[1], y: gy, width: bw, height: Y(0) - gy, rx: 3, fill: 'none', stroke: 'var(--ktb)', 'stroke-width': 1.2, 'stroke-dasharray': '2 4', opacity: .7 }, svg);
+        var tw = el('text', { x: xs[1] + bw / 2, y: gy - 6, 'text-anchor': 'middle', 'font-size': 10.5, fill: 'var(--muted)', 'class': 'g-lbl' }, svg); tw.textContent = 'Ocak 2027';
+        hit(xs[1], gy, bw, Y(0) - gy, '<b>' + r.y + ' yıl sonu henüz açıklanmadı.</b><br>TÜİK IV. çeyrek bülteni: Ocak 2027 sonu<br>İlk 9 ay: ' + f(r.h9));
       }
     });
     el('line', { x1: L, x2: W - 6, y1: Y(0), y2: Y(0), stroke: 'var(--muted)', 'stroke-width': 1 }, svg);
