@@ -38,6 +38,8 @@
   --down: #c2410c;
   --wait: #8a6d1d;
   --wait-soft: #fbf3d9;
+  --hayal: #a898e6;
+  --realite: #1f5a66;
   --f-head: "Fira Sans Condensed", "Arial Narrow", Arial, sans-serif;
   --f-body: "Fira Sans", Arial, sans-serif;
   --f-mono: "Fira Mono", Consolas, monospace;
@@ -46,12 +48,12 @@
   --bg: #0e1616; --panel: #152121; --fg: #e2ecea; --muted: #9fb0ae; --line: #263535;
   --ktb: #62bdb8; --ktb-soft: #183331; --ktb-red: #f0595d;
   --tuik: #8ea8f2; --tuik-soft: #1a2440; --hav: #a9c0e0; --hav-soft: #1b2636; --hav-red: #f07a73;
-  --up: #5fd39a; --down: #fb9a62; --wait: #e7c65f; --wait-soft: #2c2712; color-scheme: dark; } }
+  --up: #5fd39a; --down: #fb9a62; --wait: #e7c65f; --wait-soft: #2c2712; --hayal: #b4a7f2; --realite: #5bbfca; color-scheme: dark; } }
 :root[data-theme="dark"] {
   --bg: #0e1616; --panel: #152121; --fg: #e2ecea; --muted: #9fb0ae; --line: #263535;
   --ktb: #62bdb8; --ktb-soft: #183331; --ktb-red: #f0595d;
   --tuik: #8ea8f2; --tuik-soft: #1a2440; --hav: #a9c0e0; --hav-soft: #1b2636; --hav-red: #f07a73;
-  --up: #5fd39a; --down: #fb9a62; --wait: #e7c65f; --wait-soft: #2c2712; color-scheme: dark; }
+  --up: #5fd39a; --down: #fb9a62; --wait: #e7c65f; --wait-soft: #2c2712; --hayal: #b4a7f2; --realite: #5bbfca; color-scheme: dark; }
 
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 15px; line-height: 1.5; }
@@ -285,8 +287,8 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
 .gcard svg { width: 100%; height: auto; display: block; overflow: visible; }
 .g-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); margin: 4px 0 2px; }
 .g-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; }
-.g-legend .l-h { border: 1.5px dashed var(--muted); }
-.g-legend .l-y { background: var(--ktb); }
+.g-legend .l-h { background: var(--hayal); }
+.g-legend .l-y { background: var(--realite); }
 .gbar { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform .9s cubic-bezier(.2,.8,.2,1); }
 .gcard.on .gbar { transform: scaleY(1); }
 .g-lbl, .g-badge, .g-note { opacity: 0; transition: opacity .5s ease .6s; }
@@ -365,7 +367,7 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
       <div class="gcard" id="g-ziy"><h3>Ziyaretçi sayısı</h3><p class="sub">milyon kişi · yabancı + yurt dışında ikamet eden vatandaş</p><svg role="img" aria-label="Ziyaretçi sayısı hedef ve gerçekleşme grafiği"></svg></div>
     </div>
     <div class="g-legend"><span><i class="l-h"></i>Yıl hedefi</span><span><i class="l-y"></i>Yıl sonu gerçekleşen</span><span style="color:var(--pos)">▲ hedefin üstü</span><span style="color:var(--neg)">▼ hedefin altı</span></div>
-    <p class="g-foot">Gerçekleşenler TÜİK Turizm İstatistikleri'nden (çeyreklik; ziyaretçi = çıkış yapan ziyaretçi). Bakanlık kendi açıklamalarında ziyaretçi için Sınır İstatistikleri'ni kullanır; yıllık fark çok küçüktür (2025: KTB 63,94 mn · TÜİK 63,92 mn). Hedefler yıl başında açıklanan ilk değerdir; yıl içindeki revizyon ve OVP hedefi işaret olarak gösterilir. 2026 için ziyaretçi hedefi açıklanmamıştır. Hedef kaynakları <a href="#hedef-kaynak">Notlar</a> bölümündedir.</p>
+    <p class="g-foot">Gerçekleşenler TÜİK Turizm İstatistikleri'nden (çeyreklik; ziyaretçi = çıkış yapan ziyaretçi). Bakanlık kendi açıklamalarında ziyaretçi için Sınır İstatistikleri'ni kullanır; yıllık fark çok küçüktür (2025: KTB 63,94 mn · TÜİK 63,92 mn). Hedefler, yıl başında açıklanan ilk rakamları ifade eder. 2026 için ziyaretçi hedefi açıklanmamıştır. Hedef kaynakları <a href="#hedef-kaynak">Notlar</a> bölümündedir.</p>
     <div class="g-tip" role="tooltip"></div>
   </section>
   <div class="bands">
@@ -689,7 +691,7 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
         <li><b>2024:</b> 60 milyar $ gelir, 60 milyon ziyaretçi (Şubat 2024); ziyaretçi hedefi Ekim 2024'te 61 milyona yükseltildi.</li>
         <li><b>2025:</b> 64 milyar $ gelir, 65 milyon ziyaretçi (Mart 2025).</li>
         <li><b>2026:</b> 68 milyar $ gelir (30.01.2026); ziyaretçi hedefi açıklanmadı. Orta Vadeli Program 2027–2029'da (06.09.2026) 2026 turizm geliri tahmini 65 milyar $'a çekildi.</li>
-        <li>Grafikte yıl başında açıklanan ilk hedef çubuk olarak, sonraki revizyon ve OVP değeri işaret olarak gösterilir. Gerçekleşen rakamlar TÜİK'in her çeyrekte yaptığı revizyonlarla değişebilir.</li>
+        <li>Grafikteki hedefler yıl başında açıklanan ilk rakamlardır; yıl içindeki revizyonlar ve OVP değerleri bu listede durur, grafikte gösterilmez. Gerçekleşen rakamlar TÜİK'in her çeyrekte yaptığı revizyonlarla değişebilir.</li>
       </ul>
     </section>
     <section>
@@ -814,7 +816,7 @@ const KONAK={"1":{"n":"Adana","a6":[7101,71722,78823,13487,113950,127437],"a5":[
     var tip = document.querySelector('.goals .g-tip');
     var W = Math.max(330, Math.min(560, (card.clientWidth || 520) - 32)), H = W < 420 ? 270 : 250, L = 30, B = 34, T = 40, ph = H - B - T;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    var mx = 0; c.yil.forEach(function (r) { mx = Math.max(mx, r.h || 0, r.g || 0, r.rev || 0, r.h9 || 0); });
+    var mx = 0; c.yil.forEach(function (r) { mx = Math.max(mx, r.h || 0, r.g || 0, r.h9 || 0); });
     mx = Math.ceil(mx / 10) * 10 + 5;
     var Y = function (v) { return T + ph - v / mx * ph; };
     for (var t = 0; t <= mx; t += 20) { el('line', { x1: L, x2: W - 6, y1: Y(t), y2: Y(t), stroke: 'var(--line)', 'stroke-width': 1 }, svg); var tx = el('text', { x: L - 6, y: Y(t) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--muted)' }, svg); tx.textContent = t; }
@@ -828,25 +830,24 @@ const KONAK={"1":{"n":"Adana","a6":[7101,71722,78823,13487,113950,127437],"a5":[
       var yr = el('text', { x: x0 + bw + gap / 2, y: H - 12, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 600, fill: 'var(--fg)' }, svg); yr.textContent = r.y;
       // hedef
       if (r.h) {
-        el('rect', { x: xs[0], y: Y(r.h), width: bw, height: Y(0) - Y(r.h), rx: 3, fill: 'none', stroke: 'var(--muted)', 'stroke-width': 1.6, 'stroke-dasharray': '5 4', 'class': 'gbar', style: 'transition-delay:' + (i * .15) + 's' }, svg);
-        var t1 = el('text', { x: xs[0] + bw / 2, y: Y(r.h) - 6, 'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--muted)', 'class': 'g-lbl' }, svg); t1.textContent = nf(r.h, 0);
-        if (r.rev) { var ry = Y(r.rev); el('line', { x1: xs[0] - 4, x2: xs[0] + bw + 4, y1: ry, y2: ry, stroke: 'var(--wait)', 'stroke-width': 2.2, 'class': 'g-lbl' }, svg); var rt = el('text', { x: xs[0] - 6, y: ry + 4, 'text-anchor': 'end', 'font-size': 10.5, fill: 'var(--wait)', 'class': 'g-lbl' }, svg); rt.textContent = nf(r.rev, 0); }
-        hit(xs[0], Y(r.h), bw, Y(0) - Y(r.h), '<b>' + r.y + ' hedefi: ' + f(r.h) + '</b><br>' + r.hn + (r.revn ? '<br>' + r.revn : ''));
+        el('rect', { x: xs[0], y: Y(r.h), width: bw, height: Y(0) - Y(r.h), rx: 3, fill: 'var(--hayal)', 'class': 'gbar', style: 'transition-delay:' + (i * .15) + 's' }, svg);
+        var t1 = el('text', { x: xs[0] + bw / 2, y: Y(r.h) - 6, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: 'var(--fg)', 'class': 'g-lbl' }, svg); t1.textContent = nf(r.h, 0);
+        hit(xs[0], Y(r.h), bw, Y(0) - Y(r.h), '<b>' + r.y + ' hedefi: ' + f(r.h) + '</b><br>' + r.hn);
       } else {
-        el('rect', { x: xs[0], y: Y(0) - 40, width: bw, height: 40, rx: 3, fill: 'none', stroke: 'var(--line)', 'stroke-width': 1.4, 'stroke-dasharray': '2 4' }, svg);
+        el('rect', { x: xs[0], y: Y(0) - 40, width: bw, height: 40, rx: 3, fill: 'none', stroke: 'var(--hayal)', 'stroke-width': 1.4, 'stroke-dasharray': '3 4' }, svg);
         ['hedef', 'açıklan-', 'madı'].forEach(function (w, k) { var tq = el('text', { x: xs[0] + bw / 2, y: Y(0) - 72 + k * 12, 'text-anchor': 'middle', 'font-size': 10.5, fill: 'var(--muted)', 'class': 'g-lbl' }, svg); tq.textContent = w; });
         hit(xs[0], Y(0) - 40, bw, 40, '<b>' + r.y + ' ziyaretçi hedefi açıklanmadı.</b><br>Bakan 30.01.2026 açıklamasında yalnız gelir hedefi verdi.');
       }
       // yıl sonu
       if (r.g) {
-        el('rect', { x: xs[1], y: Y(r.g), width: bw, height: Y(0) - Y(r.g), rx: 3, fill: 'var(--ktb)', 'class': 'gbar', style: 'transition-delay:' + (i * .15 + .2) + 's' }, svg);
+        el('rect', { x: xs[1], y: Y(r.g), width: bw, height: Y(0) - Y(r.g), rx: 3, fill: 'var(--realite)', 'class': 'gbar', style: 'transition-delay:' + (i * .15 + .2) + 's' }, svg);
         var t3 = el('text', { x: xs[1] + bw / 2, y: Y(r.g) - 6, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: 'var(--fg)', 'class': 'g-lbl' }, svg); t3.textContent = nf(r.g, 1);
         var gh = '<b>' + r.y + ' yıl sonu: ' + f(r.g) + '</b>';
-        if (r.h) { var dfx = r.g - r.h, ok = dfx >= 0; var bg = el('text', { x: xs[1] + bw / 2, y: Y(Math.max(r.g, r.h)) - 22, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: ok ? 'var(--pos)' : 'var(--neg)', 'class': 'g-badge' }, svg); bg.textContent = (ok ? '▲ +' : '▼ ') + nf(dfx, 1); gh += '<br>Hedefe göre <span class="' + (ok ? 'up' : 'dn') + '">' + (ok ? '▲ +' : '▼ ') + f(dfx) + '</span>'; if (r.rev) { var d2 = r.g - r.rev; gh += '<br>Revize hedefe (' + nf(r.rev, 0) + ') göre ' + (d2 >= 0 ? '▲ +' : '▼ ') + f(d2); } }
+        if (r.h) { var dfx = r.g - r.h, ok = dfx >= 0; var bg = el('text', { x: xs[1] + bw / 2, y: Y(Math.max(r.g, r.h)) - 22, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: ok ? 'var(--pos)' : 'var(--neg)', 'class': 'g-badge' }, svg); bg.textContent = (ok ? '▲ +' : '▼ ') + nf(dfx, 1); gh += '<br>Hedefe göre <span class="' + (ok ? 'up' : 'dn') + '">' + (ok ? '▲ +' : '▼ ') + f(dfx) + '</span>'; }
         hit(xs[1], Y(r.g), bw, Y(0) - Y(r.g), gh + '<br><span style="opacity:.8">Kaynak: TÜİK</span>');
       } else {
         var gy = r.h ? Y(r.h) : Y(r.h9 * 1.3);
-        el('rect', { x: xs[1], y: gy, width: bw, height: Y(0) - gy, rx: 3, fill: 'none', stroke: 'var(--ktb)', 'stroke-width': 1.2, 'stroke-dasharray': '2 4', opacity: .7 }, svg);
+        el('rect', { x: xs[1], y: gy, width: bw, height: Y(0) - gy, rx: 3, fill: 'none', stroke: 'var(--realite)', 'stroke-width': 1.4, 'stroke-dasharray': '3 4', opacity: .8 }, svg);
         var tw = el('text', { x: xs[1] + bw / 2, y: gy - 6, 'text-anchor': 'middle', 'font-size': 10.5, fill: 'var(--muted)', 'class': 'g-lbl' }, svg); tw.textContent = 'Ocak 2027';
         hit(xs[1], gy, bw, Y(0) - gy, '<b>' + r.y + ' yıl sonu henüz açıklanmadı.</b><br>TÜİK IV. çeyrek bülteni: Ocak 2027 sonu<br>İlk 9 ay: ' + f(r.h9));
       }
