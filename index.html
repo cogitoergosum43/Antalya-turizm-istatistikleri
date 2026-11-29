@@ -201,6 +201,15 @@ footer { color: var(--muted); font-size: 12.5px; padding-block: 18px 30px; borde
 .band-grid.two { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
 @media (min-width: 1100px) { .band-grid.five { grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); } .band-grid.five > .wide2 { grid-column: auto; } }
 .band-grid > .stat { background: var(--panel); padding: 14px 18px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.stat.full { grid-column: 1 / -1; }
+.tot-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); column-gap: 28px; }
+.tot-card > .lbl, .tot-card > .diff { grid-column: 1 / -1; }
+.tot-card .tot-top { border-bottom: 0; padding-bottom: 0; }
+@media (max-width: 760px) { .tot-card { grid-template-columns: 1fr; } .tot-card .tot-top { border-bottom: 1px dashed var(--line); padding-bottom: 8px; } }
+.stat.yeni { background: var(--wait-soft) !important; }
+.yeni-b { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; letter-spacing: .04em; font-weight: 700; color: var(--panel); background: var(--wait); vertical-align: 1px; white-space: nowrap; }
+.band-alert { margin: 0; padding: 9px 18px; font-size: 13.5px; background: var(--wait-soft); color: var(--fg); border-bottom: 1px solid var(--line); border-left: 4px solid var(--wait); }
+.band-alert a { color: var(--wait); font-weight: 600; }
 .stat.wide { grid-column: span 2; } .stat.wide2 { grid-column: span 2; }
 @media (max-width: 980px) { .band-grid, .band-grid.four, .band-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .band-grid, .band-grid.four, .band-grid.two { grid-template-columns: 1fr; } .stat.wide, .stat.wide2 { grid-column: auto; } }
@@ -401,22 +410,21 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
   </section>
   <section class="band ktb" id="b-sinir">
     <div class="band-h"><h2>Sınır İstatistikleri</h2><span class="tag">Son veri: <b>Ekim 2026</b> (yabancı) · toplam ve vatandaş: Eylül 2026 · <a href="https://yigm.ktb.gov.tr/Eklenti/155462,ekim-2026-haber-bulteni-171126xls.XLS?0">bülten</a></span></div>
+    <div class="band-alert" data-yeni="2026-12-23"><b>Ekim 2026 yabancı ziyaretçi sayıları yayımlandı.</b> Gurbetçi (yurt dışında yaşayan vatandaş) sayıları henüz netleşmedi; Bakanlık bunları TÜİK'in 29.01.2027 bülteninden sonra ekleyecek. Bu yüzden toplam şimdilik Ocak–Eylül. <a href="#gurbetci">Neden?</a></div>
     <div class="band-grid four">
-      <div class="stat wide2"><span class="lbl">Gelen ziyaretçi · Ocak–Eylül 2026</span>
+      <div class="stat yeni" data-yeni="2026-12-23"><span class="lbl">Yabancı ziyaretçi · Ocak–Ekim 2026 <span class="yeni-b">YENİ · Ekim 2026</span></span><span class="big" data-n="46324689">46.324.689</span><span class="sub">2025 Ocak–Ekim: 47.252.314 <span class="chg down">▼ −2,0%</span></span></div>
+      <div class="stat yeni" data-yeni="2026-12-23"><span class="lbl">Yabancı ziyaretçi · Ekim 2026 <span class="yeni-b">YENİ · Ekim 2026</span></span><span class="big" data-n="5386191">5.386.191</span><span class="sub">2025 Ekim: 5.683.717 <span class="chg down">▼ −5,2%</span></span></div>
+      <div class="stat yeni" data-yeni="2026-12-23"><span class="lbl">Ocak–Ekim, ilk 5 ülke <span class="yeni-b">YENİ · Ekim 2026</span></span><table class="mini"><thead><tr><th></th><th>2026</th><th>2025’e göre</th></tr></thead><tbody><tr class=""><td>Rusya</td><td>6,50 mn</td><td class=up>+1,6%</td></tr><tr class=""><td>Almanya</td><td>6,10 mn</td><td class=down>−1,6%</td></tr><tr class=""><td>İngiltere</td><td>3,64 mn</td><td class=down>−10,2%</td></tr><tr class=""><td>İran</td><td>2,59 mn</td><td class=up>+1,4%</td></tr><tr class=""><td>Bulgaristan</td><td>2,25 mn</td><td class=down>−2,5%</td></tr><tr class="sub"><td>Diğer</td><td>25,25 mn</td><td class=down>−1,9%</td></tr><tr class="sum"><td>Toplam</td><td>46,32 mn</td><td class=down>−2,0%</td></tr></tbody></table></div>
+      <div class="stat yeni" data-yeni="2026-12-23"><span class="lbl">Ekim, ilk 5 ülke <span class="yeni-b">YENİ · Ekim 2026</span></span><table class="mini"><thead><tr><th></th><th>2026</th><th>2025’e göre</th></tr></thead><tbody><tr class=""><td>Almanya</td><td>0,93 mn</td><td class=down>−5,1%</td></tr><tr class=""><td>Rusya</td><td>0,80 mn</td><td class=down>−7,8%</td></tr><tr class=""><td>İngiltere</td><td>0,44 mn</td><td class=down>−13,0%</td></tr><tr class=""><td>İran</td><td>0,28 mn</td><td class=up>+5,7%</td></tr><tr class=""><td>Bulgaristan</td><td>0,25 mn</td><td class=down>−9,4%</td></tr><tr class="sub"><td>Diğer</td><td>2,68 mn</td><td class=down>−3,7%</td></tr><tr class="sum"><td>Toplam</td><td>5,39 mn</td><td class=down>−5,2%</td></tr></tbody></table></div>
+      
+      <div class="stat full tot-card"><span class="lbl">Gelen ziyaretçi · Ocak–Eylül 2026 · yabancı + yurt dışında ikamet eden vatandaş (gurbetçi)</span>
         <div class="tot-top"><span class="big" data-n="49132062">49.132.062</span><span class="sub">toplam · 2025 aynı döneme göre <span class="chg down">▼ −1,7%</span></span></div>
         <div class="split3">
           <div><span class="mid" data-n="40938498">40.938.498</span><span class="sub">Yabancı · %83,3 <span class="chg down">▼ −1,5%</span></span></div>
           <div class="op">+</div>
           <div><span class="mid" data-n="8193564">8.193.564</span><span class="sub">Yurt dışında ikamet eden vatandaş · %16,7 <span class="chg down">▼ −2,7%</span></span></div>
         </div>
-        
-        <p class="band-note" style="margin:4px 0 0">Ekim bülteninde toplam ve yurt dışında ikamet eden vatandaş sayıları henüz Ocak–Eylül'dedir; Ekim yalnız yabancı için yayımlandı.</p>
         <div class="diff">TÜİK ile fark (ikisi de Ocak–Eylül): <b>1.037.912</b> kişi (yabancı 907.385 · vatandaş 130.527) · <a href="#neden-farkli">Neden farklı?</a></div></div>
-      <div class="stat"><span class="lbl">Yabancı ziyaretçi · Ocak–Ekim 2026</span><span class="big" data-n="46324689">46.324.689</span><span class="sub">2025 Ocak–Ekim: 47.252.314 <span class="chg down">▼ −2,0%</span></span></div>
-      <div class="stat"><span class="lbl">Yabancı ziyaretçi · Ekim 2026</span><span class="big" data-n="5386191">5.386.191</span><span class="sub">2025 Ekim: 5.683.717 <span class="chg down">▼ −5,2%</span></span></div>
-      <div class="stat wide2"><span class="lbl">Yabancı ziyaretçi · Ocak–Ekim, ilk 5</span><table class="mini"><thead><tr><th></th><th>2026</th><th>2025’e göre</th></tr></thead><tbody><tr class=""><td>Rusya</td><td>6,50 mn</td><td class=up>+1,6%</td></tr><tr class=""><td>Almanya</td><td>6,10 mn</td><td class=down>−1,6%</td></tr><tr class=""><td>İngiltere</td><td>3,64 mn</td><td class=down>−10,2%</td></tr><tr class=""><td>İran</td><td>2,59 mn</td><td class=up>+1,4%</td></tr><tr class=""><td>Bulgaristan</td><td>2,25 mn</td><td class=down>−2,5%</td></tr><tr class="sub"><td>Diğer</td><td>25,25 mn</td><td class=down>−1,9%</td></tr><tr class="sum"><td>Toplam</td><td>46,32 mn</td><td class=down>−2,0%</td></tr></tbody></table></div>
-      <div class="stat wide2"><span class="lbl">Yabancı ziyaretçi · Ekim, ilk 5</span><table class="mini"><thead><tr><th></th><th>2026</th><th>2025’e göre</th></tr></thead><tbody><tr class=""><td>Almanya</td><td>0,93 mn</td><td class=down>−5,1%</td></tr><tr class=""><td>Rusya</td><td>0,80 mn</td><td class=down>−7,8%</td></tr><tr class=""><td>İngiltere</td><td>0,44 mn</td><td class=down>−13,0%</td></tr><tr class=""><td>İran</td><td>0,28 mn</td><td class=up>+5,7%</td></tr><tr class=""><td>Bulgaristan</td><td>0,25 mn</td><td class=down>−9,4%</td></tr><tr class="sub"><td>Diğer</td><td>2,68 mn</td><td class=down>−3,7%</td></tr><tr class="sum"><td>Toplam</td><td>5,39 mn</td><td class=down>−5,2%</td></tr></tbody></table></div>
-      
     </div>
   </section>
   </div>
@@ -439,7 +447,7 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
   <section class="band ktb" id="b-il">
     <div class="band-h"><h2>Sınır İstatistikleri · İllere Göre</h2><span class="tag">Son veri: <b>Ekim 2026</b> · <a href="https://yigm.ktb.gov.tr/Eklenti/155462,ekim-2026-haber-bulteni-171126xls.XLS?0">bülten</a></span></div>
     <div class="band-grid one">
-      <div class="stat"><span class="lbl">İllere göre gelen yabancı · Ocak–Ekim 2026 (sınır kapısının bulunduğu il; hava, deniz, kara ve demiryolu kapıları; Türkiye içindeki pay)</span><ul class="bars"><li><span class="nm">İstanbul</span><span class="bar"><i style="--w:100.0%"></i></span><span class="nv">16,22 mn</span><span class="shr">%35,0</span></li><li><span class="nm">Antalya</span><span class="bar"><i style="--w:88.7%"></i></span><span class="nv">14,39 mn</span><span class="shr">%31,1</span></li><li><span class="nm">Edirne</span><span class="bar"><i style="--w:22.5%"></i></span><span class="nv">3,64 mn</span><span class="shr">%7,9</span></li><li><span class="nm">Muğla</span><span class="bar"><i style="--w:20.1%"></i></span><span class="nv">3,26 mn</span><span class="shr">%7,0</span></li><li><span class="nm">İzmir</span><span class="bar"><i style="--w:8.8%"></i></span><span class="nv">1,43 mn</span><span class="shr">%3,1</span></li></ul></div>
+      <div class="stat yeni" data-yeni="2026-12-23"><span class="lbl">İllere göre gelen yabancı · Ocak–Ekim 2026 (sınır kapısının bulunduğu il; hava, deniz, kara ve demiryolu kapıları; Türkiye içindeki pay) <span class="yeni-b">YENİ · Ekim 2026</span></span><ul class="bars"><li><span class="nm">İstanbul</span><span class="bar"><i style="--w:100.0%"></i></span><span class="nv">16,22 mn</span><span class="shr">%35,0</span></li><li><span class="nm">Antalya</span><span class="bar"><i style="--w:88.7%"></i></span><span class="nv">14,39 mn</span><span class="shr">%31,1</span></li><li><span class="nm">Edirne</span><span class="bar"><i style="--w:22.5%"></i></span><span class="nv">3,64 mn</span><span class="shr">%7,9</span></li><li><span class="nm">Muğla</span><span class="bar"><i style="--w:20.1%"></i></span><span class="nv">3,26 mn</span><span class="shr">%7,0</span></li><li><span class="nm">İzmir</span><span class="bar"><i style="--w:8.8%"></i></span><span class="nv">1,43 mn</span><span class="shr">%3,1</span></li></ul></div>
     </div>
   </section>
   <section class="band ktb" id="b-konak">
@@ -480,7 +488,7 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
             <a class="dl" href="https://yigm.ktb.gov.tr/Eklenti/155462,ekim-2026-haber-bulteni-171126xls.XLS?0">2026 Yılı Ekim Ayı Sınır Giriş-Çıkış İstatistikleri</a>
             <span class="meta">xls · son yayımlanan ay</span>
             <ul class="tree">
-              <li>Ziyaretçi sayıları <em>2018'den bugüne ay ay · yabancı, yurt dışında ikamet eden vatandaş, toplam</em> <span class="fig">Ekim bülteninde toplam ve vatandaş Eylül'e kadar</span></li>
+              <li>Ziyaretçi sayıları <em>2018'den bugüne ay ay · yabancı, yurt dışında ikamet eden vatandaş, toplam</em> <span class="fig">Ekim bülteninde gurbetçi ve toplam sayfaları gizli ve Ocak–Eylül'de · <a href="#gurbetci">neden?</a></span></li>
               <li>Milliyetler <em>~110 ülke · ay ve Ocak'tan bugüne · ilk 5 ülke</em></li>
               <li>Ulaşım yolu <em>hava, deniz, kara, tren</em></li>
               <li>İller <em>60 ilin giriş kapısı dağılımı, taşıt türüne göre</em> <span class="fig">Antalya, Ekim: 1.915.242 yabancı</span></li>
@@ -676,6 +684,13 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
       </ol>
       <p>Sonuç: iki kaynak arasındaki fark toplamın %2,1'idir. Yabancı/vatandaş oranı iki kaynakta neredeyse aynıdır (%83,3 / %16,7 ve %83,2 / %16,8).</p>
     </section>
+    <section id="gurbetci">
+      <h3>Gurbetçi sayısı neden her ay gelmez?</h3>
+      <p>Sınır kapısında polis pasaportu okur ve kişiyi sayar. Yabancılar için bu yeterlidir: Bakanlık yabancı ziyaretçi sayısını her ay yayımlar. Türk pasaportuyla giren biri için ise kayıt, o kişinin <b>Almanya'da mı yaşadığını, yoksa tatilden mi döndüğünü</b> söylemez. Ziyaretçi sayılan yalnızca yurt dışında yaşayan vatandaştır (gurbetçi).</p>
+      <p>Bu ayrımı <b>TÜİK</b> yapar. Seçilen sınır kapılarında Türkiye'ye giren vatandaşlarla yüz yüze anket yapar ve nerede yaşadıklarını sorar. Ankette yurt dışında yaşayanların payını bulur ve bu payı Emniyet'in saydığı toplam vatandaş girişine uygular. Basit bir örnek: bir ayda 1 milyon vatandaş girmiş, ankette görüşülenlerin %40'ı yurt dışında yaşıyorsa gurbetçi sayısı yaklaşık 400 bin olarak hesaplanır. Yani kimse tek tek belirlenmez; sayı bir tahmindir.</p>
+      <p>Anket çeyrek çeyrek değerlendirilir ve sonuç TÜİK'in çeyrek bülteninde çıkar. Bakanlık gurbetçi sayısını ve onunla birlikte <b>toplam ziyaretçi</b> sayısını bu bültenden sonra günceller. Ekim–Aralık 2026 için TÜİK bülteni <b>29.01.2027</b>'de yayımlanacak. O zamana kadar sitede toplam Ocak–Eylül olarak kalır, yabancı sayısı ise her ay güncellenir.</p>
+      <p style="font-size:13px;color:var(--muted)">Araştırmacılar için: Ekim 2026 sınır bülteninde Bakanlık "Gelen Ziyaretçiler" ve "Gelen Vatandaşlar" sayfalarını gizlemiştir; sayfalar dosyada durur ve Ocak–Eylül rakamlarını taşır. Bakanlığın sayfa notu: "Bu tablo her çeyrek sonunda Türkiye İstatistik Kurumu Haber Bülteni'nin yayınlanmasını takiben güncellenecektir." Yöntem: <a href="https://yigm.ktb.gov.tr/TR-249710/metaveri.html">KTB Sınır İstatistikleri metaverisi</a> (yurt içinde yaşayan vatandaş TÜİK'in Vatandaş İkamet Tespit Anketi ile bulunup toplam giren vatandaştan çıkarılır) · <a href="https://veriportali.tuik.gov.tr/tr/press/58144/metadata">TÜİK metaverisi</a>, "Vatandaş Giriş İstatistikleri" (çerçeve: Emniyet pasaport kayıtları; seçilen kapılarda yüz yüze Vatandaş Giriş Anketi).</p>
+    </section>
     <section id="hangi-rakam">
       <h3>Hangi rakam neyi sayar?</h3>
       <table class="mini wide"><thead><tr><th>Kaynak</th><th>Ne sayar?</th><th>Nerede sayar?</th><th>Kimi kapsar?</th></tr></thead><tbody>
@@ -862,6 +877,7 @@ const DOL={"1":{"dk6":[3.03,32.44,35.47],"dk5":[3.37,31.89,35.26],"da6":[4.01,33
     el('line', { x1: L, x2: W - 6, y1: Y(0), y2: Y(0), stroke: 'var(--muted)', 'stroke-width': 1 }, svg);
   }
   ['g-gelir', 'g-ziy'].forEach(goal);
+  document.querySelectorAll('[data-yeni]').forEach(function (n) { if (Date.now() > new Date(n.dataset.yeni + 'T23:59:00+03:00').getTime()) { n.classList.remove('yeni'); var b = n.querySelector('.yeni-b'); if (b) b.remove(); if (n.classList.contains('band-alert')) n.style.display = 'none'; } });
   document.querySelectorAll('.sec-head .next[data-date]').forEach(function (n) { var d = new Date(n.dataset.date + 'T11:00:00+03:00'); if (Date.now() > d.getTime()) { n.classList.add('gecti'); n.innerHTML = n.innerHTML.replace('Sıradaki yayın:', 'Takvime göre yayımlandı:') + ' · sitede güncellenecek'; } });
 
   /* ---------- TÜİK son 3 yıl: dönem toplamı ve son çeyrek ---------- */
