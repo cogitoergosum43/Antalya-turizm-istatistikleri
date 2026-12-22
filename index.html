@@ -338,6 +338,20 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
 .m-top li span:last-child { font-family: var(--f-mono); font-size: 12px; }
 .m-top .up { color: var(--pos); } .m-top .dn { color: var(--neg); }
 .m-note { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+/* 22.12.2026 · F aylık blok */
+.fm-wrap { position: relative; margin: 14px 18px 0; }
+.fm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 14px; }
+.fm-son { font-size: 13px; margin: 2px 0 4px; color: var(--fg); }
+.fm-alt { font-size: 13px; color: var(--muted); margin: 2px 0 8px; }
+.fm-lg { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
+.fm-lg i { display: inline-block; width: 110px; height: 9px; border-radius: 2px; }
+.fm-hm { display: grid; grid-template-columns: 38px repeat(12, minmax(0, 1fr)); gap: 2px; font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.fm-hm div { display: flex; align-items: center; justify-content: center; height: 26px; border-radius: 3px; }
+.fm-hm .h { color: var(--muted); height: 18px; } .fm-hm .y { color: var(--muted); justify-content: flex-start; }
+.fm-hm.dar { font-size: 9px; gap: 1px; grid-template-columns: 30px repeat(12, minmax(0, 1fr)); } .fm-hm.dar div { height: 22px; border-radius: 2px; }
+.fm-not { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+.fc-bolum { font-family: var(--f-head); font-weight: 500; font-size: 16px; margin: 18px 18px 0; color: var(--tcmb); }
+.gcard.yeni-kart.yeni-off .yeni-b { display: none; }
 /* 22.12.2026 · Konaklama alt alta, Notlar tabloları kaydırmasız */
 .band-grid.one { grid-template-columns: minmax(0, 1fr); }
 .harita.in-band { border: 0; border-radius: 0; margin: 0; padding: 14px 18px 12px; border-bottom: 1px solid var(--line); }
@@ -370,11 +384,11 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
       <h1>Türkiye Turizm İstatistikleri</h1>
       <p class="subtitle">Türkiye ve iller karşılaştırmalı turizm verileri</p>
       <p class="intro">Bu sitenin amacı, farklı kanallardan dağınık biçimde yayımlanan Türkiye turizm verilerini tek sayfada toplamak ve analizi kolaylaştırmaktır. Sayfa üç kısımdan oluşur: üstte son açıklanan rakamlar ve grafikler; ortada kaynak sitelerin hazır indirme bağlantıları; en altta ek tablolar ile notlar.</p>
-      <p class="intro">Böylece siteler arasında dolaşmadan veri dosyalarına tek sayfadan ulaşılabilir. Site, yeni veri kaynakları eklenerek geliştirilmeye devam edecektir. Sayfanın tasarımında yapay zekâ (Claude) kullanılmıştır.</p>
-      <p class="intro-son"><b>En son gelen veri:</b> 10 Aralık 2026'da <a href="#b-konak">Ekim 2026 Konaklama İstatistikleri</a> yayımlandı (Türkiye ve 81 il; <a href="#harita">haritada</a> Ocak–Ekim).</p>
+      <p class="intro">Böylece siteler arasında dolaşmadan veri dosyalarına tek sayfadan ulaşılabilir. Site, yeni veri kaynakları eklenerek geliştirilmeye devam edecektir.</p>
+      <p class="intro-son"><b>En son gelen veri:</b> 11 Aralık 2026'da <a href="#b-tcmb">Ekim 2026 seyahat geliri</a> (TCMB ödemeler dengesi, geçici) yayımlandı; bir gün önce, 10 Aralık'ta <a href="#b-konak">Ekim 2026 Konaklama İstatistikleri</a> (Türkiye ve 81 il; <a href="#harita">haritada</a> Ocak–Ekim).</p>
       <p class="intro-author">Erkan Oren</p>
     </div>
-    <div class="stamp">Son veri güncellemesi: <b>11.12.2026</b><br>Son sayfa düzenlemesi: <b>22.12.2026</b></div>
+    <div class="stamp">Son veri güncellemesi: <b>22.12.2026</b><br>Son sayfa düzenlemesi: <b>22.12.2026</b></div>
   </div>
 </header>
 
@@ -431,13 +445,16 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
     <p class="band-note">Vatandaşlar toplamın içindedir; yabancı sayısı toplamdan vatandaş çıkarılarak bulunur. Grafikler çeyreklik tablolardan (2026 II. çeyrek revize): Turizm Geliri ve Kişi Başı Ortalama Harcama · Çıkış Yapan Ziyaretçi Sayısı. Kaynak: TÜİK.</p>
   </section>
   <section class="band tcmb" id="b-tcmb">
-    <div class="band-h"><h2>Ödemeler Dengesi · Seyahat</h2><span class="tag">Kaynak: TCMB EVDS · Son veri: <b>III. çeyrek 2026</b> (Temmuz–Eylül) · <a href="Gelen/202612_F_Seyahat_Eylul2026_Aylik_TCMB_ind_11.12.2026.xlsx">veri ve formüller (Excel)</a></span></div>
-    <div class="band-grid four">
-      <div class="stat"><span class="lbl">Seyahat geliri · III. çeyrek 2026</span><span class="big"><span data-n="23.6" data-d="1">23,6</span> <small>milyar $</small></span><span class="sub">2025 III: 22,3 milyar $ <span class="chg up">▲ +5,8%</span></span></div>
-      <div class="stat"><span class="lbl">Seyahat geliri · Ocak–Eylül 2026</span><span class="big"><span data-n="47.7" data-d="1">47,7</span> <small>milyar $</small></span><span class="sub">2025 Ocak–Eylül: 46,1 milyar $ <span class="chg up">▲ +3,4%</span></span></div>
-      <div class="stat"><span class="lbl">Ziyaretçi başına seyahat geliri · III. çeyrek</span><span class="big"><span data-n="1016">1.016</span> <small>$</small></span><span class="sub">2025 III: 945 $ <span class="chg up">▲ +7,5%</span></span></div>
-      <div class="stat"><span class="lbl">Son 4 çeyrek toplamı (yıllıklandırılmış)</span><span class="big"><span data-n="61.6" data-d="1">61,6</span> <small>milyar $</small></span><span class="sub">bir yıl önce (III/2025): 58,9 milyar $ <span class="chg up">▲ +4,6%</span></span></div>
+    <div class="band-h"><h2>Ödemeler Dengesi · Seyahat</h2><span class="tag">Kaynak: TCMB EVDS · Son veri: <b>Ekim 2026</b> (aylık, geçici) · <b>III. çeyrek 2026</b> (çeyreklik) · <a href="Gelen/202612_F_Seyahat_Ekim2026_Aylik_TCMB_ind_22.12.2026.xlsx">veri ve formüller (Excel)</a></span></div>
+    <div class="fm-wrap">
+      <div class="fm-grid">
+        <div class="gcard fc yeni-kart" id="fm-bullet" data-yeni="2027-01-10" data-yayim="2026-12-11"><h3>Seyahat Geliri · Aylık <span class="yeni-b">YENİ · Ekim 2026</span></h3><p class="sub">sütun: bu yıl · çentik: geçen yılın aynı ayı · tepede yıllık % değişim</p><p class="fm-son"></p><svg role="img" aria-label="Aylık seyahat geliri, bu yıl sütun, geçen yıl çentik"></svg></div>
+        <div class="gcard fc" id="fm-isi"><h3>Seyahat Geliri · Isı Haritası</h3><p class="fm-alt">Her ay, bir önceki yılın aynı ayına göre yüzde değişim</p><div class="fm-lg"><span>azalış</span><i></i><span>artış</span><span class="fm-lgn">· renk ±%60'ta doyar · boş: tanımsız (2020 Nisan–Mayıs gelir 0) · kesikli çerçeve: geçici</span></div><div class="fm-hm" role="img" aria-label="Seyahat geliri, yıllara ve aylara göre yıllık yüzde değişim"></div></div>
+      </div>
+      <p class="fm-not">Aylık: TCMB Ödemeler Dengesi, Tablo 2 · 4. Seyahat · Gelir (EVDS TP.ODEAYRSUNUM6.Q42), milyar $. <b>Geçici</b> aylar (şu an Ekim 2026) TÜİK'in çeyrek bülteni çıkınca revize edilebilir.</p>
+      <div class="g-tip" role="tooltip"></div>
     </div>
+    <h3 class="fc-bolum">Çeyreklik görünüm · gelir ve ziyaretçi birlikte</h3>
     <div class="fc-wrap">
       <div class="fc-grid">
         <div class="gcard fc" id="fc-endeks"><h3>Endeks · <span class="fc-t">III. çeyrek</span></h3><p class="sub fc-s">aynı çeyrek, yıllar boyunca · ilk yıl = 100</p><svg role="img" aria-label="Seyahat geliri ve ziyaretçi endeksi, aynı çeyrek, son dört yıl"></svg><p class="what"><b>2023'ten bu yana kim ne kadar yol aldı?</b> Gelir ile ziyaretçi aynı noktadan başlar; makasın açılması ziyaretçi başına harcamanın arttığını gösterir.</p></div>
@@ -446,6 +463,12 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
       </div>
       <div class="g-legend fc-legend"><span><i class="l-g"></i>Seyahat geliri</span><span><i class="l-z"></i>Çıkış yapan ziyaretçi (kesikli çizgi)</span><span>· çeyrek toplamları, dolar bazında</span></div>
       <div class="g-tip" role="tooltip"></div>
+    </div>
+    <div class="band-grid four">
+      <div class="stat"><span class="lbl">Seyahat geliri · III. çeyrek 2026</span><span class="big"><span data-n="23.6" data-d="1">23,6</span> <small>milyar $</small></span><span class="sub">2025 III: 22,3 milyar $ <span class="chg up">▲ +5,8%</span></span></div>
+      <div class="stat"><span class="lbl">Seyahat geliri · Ocak–Eylül 2026</span><span class="big"><span data-n="47.7" data-d="1">47,7</span> <small>milyar $</small></span><span class="sub">2025 Ocak–Eylül: 46,1 milyar $ <span class="chg up">▲ +3,4%</span></span></div>
+      <div class="stat"><span class="lbl">Ziyaretçi başına seyahat geliri · III. çeyrek</span><span class="big"><span data-n="1016">1.016</span> <small>$</small></span><span class="sub">2025 III: 945 $ <span class="chg up">▲ +7,5%</span></span></div>
+      <div class="stat"><span class="lbl">Son 4 çeyrek toplamı (yıllıklandırılmış)</span><span class="big"><span data-n="61.6" data-d="1">61,6</span> <small>milyar $</small></span><span class="sub">bir yıl önce (III/2025): 58,9 milyar $ <span class="chg up">▲ +4,6%</span></span></div>
     </div>
     <p class="band-note">Seyahat geliri: ödemeler dengesinde yabancıların ve yurt dışında yaşayan vatandaşların Türkiye'deki harcaması. Ziyaretçi: TÜİK'in çıkış yapan ziyaretçi sayısı (TCMB tablosunda aynı seri). Seyahat geliri TÜİK turizm gelirinden düşüktür: uluslararası bilet gibi kalemler ödemeler dengesinde taşımacılığa yazılır · <a href="#seyahat-fark">Neden farklı?</a> Kaynak: TCMB EVDS, Seyahat Gelirleri ve Giderleri (TP.SGEGI.K1, TP.SGEGI.K3); grafikler aylık değerlerin çeyrek toplamlarından.</p>
   </section>
@@ -683,18 +706,19 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
   <!-- F -->
   <section class="sec tcmb" id="F">
     <div class="map">
-      <div class="sec-head"><span class="letter">F</span><div><h2>TCMB · ÖDEMELER DENGESİ · SEYAHAT</h2><div class="site"><a href="https://evds3.tcmb.gov.tr/tumSeriler/4001/bie_sgegi">evds3.tcmb.gov.tr › Tüm Seriler › Ödemeler Dengesi ve Dış İstatistikler › Seyahat Gelirleri ve Giderleri</a></div><div class="next">Sıradaki yayın: TÜİK IV. çeyrek bülteninden (29.01.2027) sonraki ilk ödemeler dengesi yayını · 2027 takvimi henüz yayımlanmadı</div></div></div>
+      <div class="sec-head"><span class="letter">F</span><div><h2>TCMB · ÖDEMELER DENGESİ · SEYAHAT</h2><div class="site"><a href="https://evds3.tcmb.gov.tr/tumSeriler/4001/bie_sgegi">evds3.tcmb.gov.tr › Tüm Seriler › Ödemeler Dengesi ve Dış İstatistikler › Seyahat Gelirleri ve Giderleri</a></div><div class="next">Sıradaki yayın: aylık · Kasım 2026 ödemeler dengesi, Ocak 2027 (2027 takvimi henüz yayımlanmadı) · çeyreklik · TÜİK IV. çeyrek bülteninden (29.01.2027) sonraki ilk ödemeler dengesi yayını</div></div></div>
       <div class="body">
         <div class="file">
           <span class="code">202612_F</span>
           <div>
-            <a class="dl" href="Gelen/202612_F_Seyahat_Eylul2026_Aylik_TCMB_ind_11.12.2026.xlsx">Seyahat geliri ve çıkış yapan ziyaretçi · aylık veri, çeyreklik tablo ve grafikler</a>
-            <span class="meta">xlsx · EVDS'den 11.12.2026'da alındı · Ekim 2022 – Eylül 2026 · formüller hücrelerde</span>
+            <a class="dl" href="Gelen/202612_F_Seyahat_Ekim2026_Aylik_TCMB_ind_22.12.2026.xlsx">Seyahat geliri ve çıkış yapan ziyaretçi · aylık veri, çeyreklik tablo ve grafikler (Ekim 2026)</a>
+            <span class="meta">xlsx · EVDS'den 22.12.2026'da alındı · seyahat tablosu (K1, K3) Ekim 2022 – Eylül 2026; ödemeler dengesi seyahat geliri (Q42) Ocak 2018 – Ekim 2026 · formüller hücrelerde</span>
             <ul class="tree">
               <li>Aylık seyahat geliri <em>TP.SGEGI.K1 · milyon $</em></li>
               <li>Aylık çıkış yapan ziyaretçi <em>TP.SGEGI.K3 · kişi · TÜİK serisi</em></li>
               <li>Çeyreklik toplam, yıllık % değişim, son 4 çeyrek toplamı</li>
               <li>III. çeyrek endeksi <em>2023 = 100</em></li>
+              <li>Aylık seyahat geliri, ödemeler dengesi <em>Tablo 2 · 4. Seyahat · Gelir (TP.ODEAYRSUNUM6.Q42) · yıllık % değişim</em></li>
             </ul>
             <div class="note" style="margin-top:8px"><b>Excel bağlantısı bu sitedeki kopyaya gider.</b> EVDS'de aynı tablo: Tüm Seriler › Ödemeler Dengesi ve Dış İstatistikler › Seyahat Gelirleri ve Giderleri (aylık, milyon ABD doları).</div>
           </div>
@@ -1061,6 +1085,66 @@ const DOL={"1":{"dk6":[3.11,33.07,36.17],"dk5":[3.41,32.3,35.71],"da6":[3.79,38.
       { v: sz, c: ZC, dash: 1, name: 'Ziyaretçi', fmt: function (v) { return nf(v, 2) + ' milyon'; } }],
       { min: r3.min, max: r3.max, step: 5, tick: function (t) { return nf(t, 0); }, full: function (k) { var q = fq(iy[k]); return RM[q.q - 1] + '. çeyrekte biten 12 ay'; }, extra: function (k) { return 'Ziyaretçi başına: ' + nf(sg[k] * 1000 / sz[k], 0) + ' $'; } });
   }
+
+  /* ---------- F · aylık: sütun-çentik ve ısı haritası ---------- */
+  // TCMB Ödemeler Dengesi Tablo 2 · 4. Seyahat · Gelir (EVDS TP.ODEAYRSUNUM6.Q42), milyon $, Ocak 2018'den. Yeni ay gelince g dizisine eklenir; gecici: TÜİK çeyreği çıkmamış aylar.
+  var TM = { y0: 2018, gecici: 1, g: [1411,1216,1503,1827,2437,2852,4400,5388,4619,3221,1776,1413, 1507,1286,1584,2110,2786,3541,5490,6652,5513,4328,2239,1717, 2049,1671,875,0,0,866,668,1980,2372,2021,1045,796, 869,752,1096,999,869,1569,3838,5650,4516,3994,2138,1843, 1995,1699,2310,2401,3383,4167,5847,7278,6046,5274,3072,2357, 2884,2212,2474,3022,3912,5045,6149,7519,6214,5256,2977,2399, 2955,2449,2736,3484,4876,5528,6883,8163,6453,6202,3686,2863, 3251,2695,2842,3917,5109,5953,7021,8378,6976,6748,4005,3143, 3582,2743,2900,3885,5131,5801,7353,8848,7426,6546] };
+  var AY = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'], AYU = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  function tmv(y, i) { var k = (y - TM.y0) * 12 + i; return k >= 0 && k < TM.g.length ? TM.g[k] : null; }
+  var TN = TM.g.length, TLY = TM.y0 + Math.floor((TN - 1) / 12), TLM = (TN - 1) % 12;
+  function geciciMi(y, i) { var k = (y - TM.y0) * 12 + i; return k >= TN - TM.gecici; }
+  function yp(v) { return (v > 0 ? '▲ +' : v < 0 ? '▼ −' : '') + nf(Math.abs(v), 1) + '%'; }
+  function fmdraw() {
+    var wrap = document.querySelector('.fm-wrap'), tip = wrap.querySelector('.g-tip');
+    function show(ev, h) { tip.innerHTML = h; tip.classList.add('show'); var r = wrap.getBoundingClientRect(); tip.style.left = Math.min((ev.clientX || 0) - r.left + 12, r.width - 270) + 'px'; tip.style.top = ((ev.clientY || 0) - r.top + 14) + 'px'; }
+    function hide() { tip.classList.remove('show'); }
+    var son = tmv(TLY, TLM), once = tmv(TLY - 1, TLM);
+    document.querySelector('#fm-bullet .fm-son').innerHTML = '<b>Son ay · ' + AYU[TLM] + ' ' + TLY + ':</b> ' + nf(son / 1000, 2) + ' milyar $ · ' + AYU[TLM] + ' ' + (TLY - 1) + ': ' + nf(once / 1000, 2) + ' · <span class="chg ' + (son >= once ? 'up' : 'down') + '">' + yp(100 * (son / once - 1)) + '</span>' + (geciciMi(TLY, TLM) ? ' <span style="color:var(--muted)">(geçici)</span>' : '');
+    // Sütun-çentik
+    var card = document.getElementById('fm-bullet'), svg = card.querySelector('svg');
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var W = Math.max(320, Math.min(760, (card.clientWidth || 600) - 32)), H = 250, L = 34, R = 8, T = 22, B = 24;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var mx = 0; for (var i = 0; i < 12; i++) { mx = Math.max(mx, tmv(TLY, i) || 0, tmv(TLY - 1, i) || 0); }
+    var top = Math.ceil(mx / 1000 / 2) * 2, Y = function (v) { return T + (1 - v / 1000 / top) * (H - T - B); }, sw = (W - L - R) / 12, bw = Math.min(30, sw * 0.62);
+    for (var t = 0; t <= top; t += 2) { el('line', { x1: L, x2: W - R, y1: Y(t * 1000), y2: Y(t * 1000), stroke: 'var(--line)' }, svg); var tx = el('text', { x: L - 6, y: Y(t * 1000) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--muted)' }, svg); tx.textContent = t; }
+    for (i = 0; i < 12; i++) {
+      var cx = L + sw * (i + 0.5), a = tmv(TLY, i), b = tmv(TLY - 1, i), lb = el('text', { x: cx, y: H - 7, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--muted)' }, svg); lb.textContent = AY[i];
+      var gec = a != null && geciciMi(TLY, i);
+      if (a != null) el('rect', { x: cx - bw / 2, y: Y(a), width: bw, height: Y(0) - Y(a), rx: 3, fill: 'var(--tcmb)', 'fill-opacity': gec ? 0.28 : 1, stroke: gec ? 'var(--tcmb)' : 'none', 'stroke-dasharray': '4 3' }, svg);
+      if (b != null) el('line', { x1: cx - bw / 2 - 5, x2: cx + bw / 2 + 5, y1: Y(b), y2: Y(b), stroke: 'var(--fg)', 'stroke-width': 3, 'stroke-linecap': 'round' }, svg);
+      if (a != null && b) { var p = 100 * (a / b - 1), pl = el('text', { x: cx, y: Math.min(Y(a), Y(b)) - 7, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 600, fill: p >= 0 ? 'var(--up)' : 'var(--down)' }, svg); pl.textContent = (p >= 0 ? '▲' : '▼') + nf(Math.abs(p), 1); }
+      (function (i, a, b, gec) {
+        var h = '<b>' + AYU[i] + '</b><br>' + TLY + ': ' + (a == null ? '–' : nf(a / 1000, 2) + ' milyar $' + (gec ? ' (geçici)' : '')) + '<br>' + (TLY - 1) + ': ' + (b == null ? '–' : nf(b / 1000, 2) + ' milyar $') + (a != null && b ? '<br>Yıllık değişim: ' + yp(100 * (a / b - 1)) : '');
+        var r = el('rect', { x: L + sw * i, y: T, width: sw, height: H - T - B, fill: 'transparent', tabindex: 0, 'class': 'g-hit' }, svg);
+        r.addEventListener('mousemove', function (e) { show(e, h); }); r.addEventListener('mouseleave', hide); r.addEventListener('click', function (e) { show(e, h); });
+        r.addEventListener('focus', function () { var bb = r.getBoundingClientRect(); show({ clientX: bb.left, clientY: bb.top }, h); }); r.addEventListener('blur', hide);
+      })(i, a, b, gec);
+    }
+    // Isı haritası
+    var hm = document.querySelector('#fm-isi .fm-hm'); hm.innerHTML = ''; var dar = hm.clientWidth < 470; hm.classList.toggle('dar', dar);
+    var pan = getComputedStyle(document.documentElement).getPropertyValue('--panel').trim(), dark = false;
+    if (/^#/.test(pan) && pan.length >= 7) { dark = (parseInt(pan.substr(1, 2), 16) + parseInt(pan.substr(3, 2), 16) + parseInt(pan.substr(5, 2), 16)) / 3 < 100; }
+    var mid = dark ? [56, 56, 56] : [239, 239, 239], pos = dark ? [77, 150, 230] : [24, 95, 165], neg = dark ? [231, 120, 50] : [200, 90, 20];
+    function mix(a, b, t) { return a.map(function (v, k) { return Math.round(v + (b[k] - v) * t); }); }
+    document.querySelector('#fm-isi .fm-lg i').style.background = 'linear-gradient(90deg,rgb(' + neg + '),rgb(' + mid + '),rgb(' + pos + '))';
+    function add(t, c) { var d = document.createElement('div'); if (c) d.className = c; d.textContent = t; hm.appendChild(d); return d; }
+    add('', 'h'); AY.forEach(function (x) { add(x, 'h'); });
+    for (var y = TM.y0 + 1; y <= TLY; y++) {
+      add(String(y), 'y');
+      for (i = 0; i < 12; i++) {
+        var a2 = tmv(y, i), b2 = tmv(y - 1, i), d;
+        if (a2 == null) { add(''); continue; }
+        if (!b2) { d = add('–'); d.style.color = 'var(--muted)'; d.title = AYU[i] + ' ' + y + ': ' + nf(a2 / 1000, 2) + ' milyar $ · geçen yıl 0, değişim tanımsız'; continue; }
+        var p2 = 100 * (a2 / b2 - 1), c = mix(mid, p2 >= 0 ? pos : neg, Math.min(Math.abs(p2) / 60, 1)), lum = (c[0] * 299 + c[1] * 587 + c[2] * 114) / 1000;
+        var rr = Math.round(Math.abs(p2)); d = add((rr === 0 ? '' : p2 > 0 ? '+' : '−') + rr + (dar ? '' : '%'));
+        d.style.background = 'rgb(' + c + ')'; d.style.color = lum > 140 ? '#1a1a1a' : '#ffffff';
+        if (geciciMi(y, i)) { d.style.outline = '1.5px dashed ' + (dark ? '#efefef' : '#1a1a1a'); d.style.outlineOffset = '-3px'; }
+        d.title = AYU[i] + ' ' + y + ': ' + nf(a2 / 1000, 2) + ' milyar $ · ' + AYU[i] + ' ' + (y - 1) + ': ' + nf(b2 / 1000, 2) + ' milyar $ · ' + yp(p2) + (geciciMi(y, i) ? ' (geçici)' : '');
+      }
+    }
+  }
+  fmdraw(); var fmrt; window.addEventListener('resize', function () { clearTimeout(fmrt); fmrt = setTimeout(fmdraw, 150); });
   fdraw(); var frt; window.addEventListener('resize', function () { clearTimeout(frt); frt = setTimeout(fdraw, 150); });
   var cards = document.querySelectorAll('.gcard');
   if (reduce || !('IntersectionObserver' in window)) cards.forEach(function (c) { c.classList.add('on'); });
