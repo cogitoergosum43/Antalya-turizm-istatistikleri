@@ -338,6 +338,13 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
 .m-top li span:last-child { font-family: var(--f-mono); font-size: 12px; }
 .m-top .up { color: var(--pos); } .m-top .dn { color: var(--neg); }
 .m-note { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+/* 22.12.2026 · Konaklama alt alta, Notlar tabloları kaydırmasız */
+.band-grid.one { grid-template-columns: minmax(0, 1fr); }
+.harita.in-band { border: 0; border-radius: 0; margin: 0; padding: 14px 18px 12px; border-bottom: 1px solid var(--line); }
+.notes table.mini { display: table; overflow: visible; width: 100%; }
+.notes table.mini th, .notes table.mini td { white-space: normal; vertical-align: top; }
+.notes table.mini.metin { table-layout: fixed; }
+.notes table.mini.metin th, .notes table.mini.metin td { text-align: left; width: 50%; }
 /* F · TCMB (11.12.2026) */
 :root { --tcmb: #7a3f6b; --tcmb-soft: #f6ecf3; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tcmb: #e3a1cf; --tcmb-soft: #2e1f2a; } }
@@ -362,12 +369,8 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
     <div>
       <h1>Türkiye Turizm İstatistikleri</h1>
       <p class="subtitle">Türkiye ve iller karşılaştırmalı turizm verileri</p>
-      <p class="intro">Bu sitenin amacı, farklı kanallardan dağınık biçimde yayımlanan turizm verilerini tek sayfada toplu olarak görmek ve analizi kolaylaştırmaktır. Sayfa iki bölümden oluşur:</p>
-      <ul class="intro-list">
-        <li>Üst kısımda son açıklanan güncel rakamlar,</li>
-        <li>Alt kısımda ise bu rakamların alındığı istatistik sitelerinin hazır indirme bağlantıları.</li>
-      </ul>
-      <p class="intro">Böylece siteler arasında dolaşmadan, veri dosyalarına tek sayfadan ulaşılabilir. Site, farklı veri kaynakları eklenerek geliştirilmeye devam edecektir.</p>
+      <p class="intro">Bu sitenin amacı, farklı kanallardan dağınık biçimde yayımlanan Türkiye turizm verilerini tek sayfada toplamak ve analizi kolaylaştırmaktır. Sayfa üç kısımdan oluşur: üstte son açıklanan rakamlar ve grafikler; ortada kaynak sitelerin hazır indirme bağlantıları; en altta ek tablolar ile notlar.</p>
+      <p class="intro">Böylece siteler arasında dolaşmadan veri dosyalarına tek sayfadan ulaşılabilir. Site, yeni veri kaynakları eklenerek geliştirilmeye devam edecektir. Sayfanın tasarımında yapay zekâ (Claude) kullanılmıştır.</p>
       <p class="intro-son"><b>En son gelen veri:</b> 10 Aralık 2026'da <a href="#b-konak">Ekim 2026 Konaklama İstatistikleri</a> yayımlandı (Türkiye ve 81 il; <a href="#harita">haritada</a> Ocak–Ekim).</p>
       <p class="intro-author">Erkan Oren</p>
     </div>
@@ -380,11 +383,11 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
     <a href="#hedef">Hedefler</a>
     <a href="#b-tuik" class="tuik">TÜİK</a>
     <a href="#b-tcmb" class="tcmb">TCMB</a>
-    <a href="#b-sinir">Sınır</a>
     <a href="#b-konak">Konaklama</a>
     <a href="#harita">Harita</a>
+    <a href="#b-sinir">Sınır</a>
     <a href="#b-hav" class="hav">Havalimanı</a>
-    <a href="#tum">Tüm İstatistikler</a>
+    <a href="#tum">İndirme Bağlantıları</a>
     <a href="#ek">Ek Tablolar</a>
     <a href="#notlar">Notlar</a>
   </div>
@@ -446,6 +449,31 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
     </div>
     <p class="band-note">Seyahat geliri: ödemeler dengesinde yabancıların ve yurt dışında yaşayan vatandaşların Türkiye'deki harcaması. Ziyaretçi: TÜİK'in çıkış yapan ziyaretçi sayısı (TCMB tablosunda aynı seri). Seyahat geliri TÜİK turizm gelirinden düşüktür: uluslararası bilet gibi kalemler ödemeler dengesinde taşımacılığa yazılır · <a href="#seyahat-fark">Neden farklı?</a> Kaynak: TCMB EVDS, Seyahat Gelirleri ve Giderleri (TP.SGEGI.K1, TP.SGEGI.K3); grafikler aylık değerlerin çeyrek toplamlarından.</p>
   </section>
+  <section class="band ktb" id="b-konak">
+    <div class="band-h"><h2>Konaklama İstatistikleri</h2><span class="tag">Son veri: <b>Ekim 2026</b> · Türkiye, işletme ve basit belgeli tesisler</span></div>
+    <div class="harita in-band" id="harita" aria-labelledby="harita-t">
+      <div class="harita-h" data-yeni="2027-01-09" data-yayim="2026-12-10"><h2 id="harita-t">İllere Göre Konaklama <span class="yeni-b">YENİ · Ekim 2026</span></h2><span class="tag">Kaynak: KTB Bakanlık Belgeli Tesis Konaklama İstatistikleri · Son veri: <b>Ekim 2026</b></span></div>
+      <div class="m-ctrl">
+        <div class="seg" role="group" aria-label="Dönem"><button data-k="per" data-v="k" aria-pressed="true">Ocak–Ekim</button><button data-k="per" data-v="a" aria-pressed="false">Ekim</button></div>
+        <div class="seg" role="group" aria-label="Gösterge"><button data-k="met" data-v="5" aria-pressed="true">Geceleme</button><button data-k="met" data-v="d" aria-pressed="false">Doluluk</button></div>
+        <div class="seg" role="group" aria-label="Kim"><button data-k="kim" data-v="t" aria-pressed="true">Toplam</button><button data-k="kim" data-v="y" aria-pressed="false">Yabancı</button><button data-k="kim" data-v="i" aria-pressed="false">Yerli</button></div>
+        <div class="seg" role="group" aria-label="Renk"><button data-k="mode" data-v="v" aria-pressed="true">Sayı</button><button data-k="mode" data-v="c" aria-pressed="false">Geçen yıla göre değişim</button></div>
+      </div>
+      <div class="m-wrap">
+        <div><svg class="m-svg" viewBox="15 140 1020 455" role="img" aria-label="Türkiye illeri konaklama haritası"></svg><div class="m-legend"></div></div>
+        <div class="m-top"><h3></h3><ol></ol></div>
+      </div>
+      <p class="m-note"><b>Not:</b> İl dağılımı, ziyaretçinin <b>konakladığı tesisin</b> bulunduğu ile göredir; 81 ilin tamamını kapsar ve yalnız Bakanlık belgeli tesisleri sayar. <b>Toplam</b> yabancı ve yerli ziyaretçinin toplamıdır; <b>Yabancı</b> ve <b>Yerli</b> düğmeleri ikisini ayrı gösterir (ilin üzerine gelince üçü birden görünür). <b>Doluluk</b>, Bakanlığın aylık il doluluk oranlarıdır; Ocak–Ekim değeri aylık oranların basit ortalamasıdır. Yabancı ve yerli doluluk toplandığında toplam doluluğu verir. Doluluk sıralamasına yalnız Ocak–Ekim'de 50 binden çok geceleme yapılan iller girer. İlin üzerine gelince tesise geliş ve ortalama kalış süresi de görünür (tesise geliş kişi değil giriş olayıdır). Değişim, geçen yılın aynı dönemine göredir (Ocak–Ekim 2025 ya da Ekim 2025); doluluk için puan farkıdır. İl sınırları: turkey-map-react (MIT lisansı).</p>
+      <div class="m-tip" role="tooltip"></div>
+    </div>
+    <div class="band-grid one">
+      <div class="stat"><span class="lbl">Yıllara göre tesise geliş ve geceleme, 2000–2025 (milyon)</span>
+        <div class="chart" id="konakChart" data-series='[[2000, 14041768, 39110248], [2001, 16073052, 48847812], [2002, 17680698, 58217743], [2003, 17368526, 56974519], [2004, 20662549, 67956116], [2005, 23294348, 74639458], [2006, 23413355, 67939058], [2008, 24923009, 77720083], [2009, 26526486, 82915574], [2010, 29753966, 98158007], [2011, 33614187, 106505481], [2012, 36183162, 121154085], [2013, 38281260, 122682482], [2014, 40901438, 130029917], [2015, 43359970, 133881306], [2016, 36945637, 112545478], [2017, 43047581, 116227696], [2018, 50344818, 144415267], [2019, 56114377, 159148984], [2020, 27166430, 64804422], [2021, 47281139, 123654711], [2022, 70242410, 185902110], [2023, 77298091, 203187830], [2024, 83243556, 216017715], [2025, 98981217, 252323483]]'></div>
+        <p class="band-note">2022'den itibaren basit belgeli tesisler de seride (kesikli çizgi). 2007 yılı bültende yok.</p></div>
+      <div class="stat yeni" data-yeni="2027-01-09" data-yayim="2026-12-10"><span class="lbl">Türkiye · Ocak–Ekim 2026 <span class="yeni-b">YENİ · Ekim 2026</span></span><table class="mini wide"><thead><tr><th></th><th>Tesise geliş</th><th>Geceleme</th><th>Ort. kalış (gün)</th><th>Doluluk</th></tr></thead><tbody><tr><td>2024</td><td>83,24 mn</td><td>216,0 mn</td><td>2,60</td><td>%49,59</td></tr><tr><td>2025</td><td>98,98 mn</td><td>252,3 mn</td><td>2,55</td><td>%46,66</td></tr><tr><td>2025 Ocak–Ekim</td><td>85,89 mn</td><td>224,7 mn</td><td>2,62</td><td>%49,58</td></tr><tr><td>2026 Ocak–Ekim</td><td>95,05 mn</td><td>243,5 mn</td><td>2,56</td><td>%47,85</td></tr></tbody></table>
+        <p class="band-note"><b>Ocak–Ekim 2026</b> (2025 aynı döneme göre): geceleme <span class="chg up">▲ +8,4%</span> · tesise geliş <span class="chg up">▲ +10,7%</span></p></div>
+    </div>
+  </section>
   <section class="band ktb" id="b-sinir">
     <div class="band-h"><h2>Sınır İstatistikleri</h2><span class="tag">Son veri: <b>Ekim 2026</b> (yabancı) · toplam ve vatandaş: Eylül 2026 · <a href="https://yigm.ktb.gov.tr/Eklenti/155462,ekim-2026-haber-bulteni-171126xls.XLS?0">bülten</a></span></div>
     <div class="band-alert" data-kosul="donem"><b>Ekim 2026 yabancı ziyaretçi sayıları yayımlandı.</b> Gurbetçi (yurt dışında yaşayan vatandaş) sayıları henüz netleşmedi; Bakanlık bunları TÜİK'in 29.01.2027 bülteninden sonra ekleyecek. Bu yüzden toplam şimdilik Ocak–Eylül. <a href="#gurbetci">Neden?</a></div>
@@ -471,33 +499,6 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
       <div class="stat yeni" data-yeni="2026-12-23" data-yayim="2026-11-23"><span class="lbl">İllere göre gelen yabancı · Ocak–Ekim 2026 (sınır kapısının bulunduğu il; hava, deniz, kara ve demiryolu kapıları; Türkiye içindeki pay) <span class="yeni-b">YENİ · Ekim 2026</span></span><ul class="bars"><li><span class="nm">İstanbul</span><span class="bar"><i style="--w:100.0%"></i></span><span class="nv">16,22 mn</span><span class="shr">%35,0</span></li><li><span class="nm">Antalya</span><span class="bar"><i style="--w:88.7%"></i></span><span class="nv">14,39 mn</span><span class="shr">%31,1</span></li><li><span class="nm">Edirne</span><span class="bar"><i style="--w:22.5%"></i></span><span class="nv">3,64 mn</span><span class="shr">%7,9</span></li><li><span class="nm">Muğla</span><span class="bar"><i style="--w:20.1%"></i></span><span class="nv">3,26 mn</span><span class="shr">%7,0</span></li><li><span class="nm">İzmir</span><span class="bar"><i style="--w:8.8%"></i></span><span class="nv">1,43 mn</span><span class="shr">%3,1</span></li></ul></div>
     </div>
   </section>
-  <section class="band ktb" id="b-konak">
-    <div class="band-h"><h2>Konaklama İstatistikleri</h2><span class="tag">Son veri: <b>Ekim 2026</b> · Türkiye, işletme ve basit belgeli tesisler</span></div>
-    <div class="band-grid two">
-      <div class="stat yeni" data-yeni="2027-01-09" data-yayim="2026-12-10"><span class="lbl">Türkiye · Ocak–Ekim 2026 <span class="yeni-b">YENİ · Ekim 2026</span></span><table class="mini wide"><thead><tr><th></th><th>Tesise geliş</th><th>Geceleme</th><th>Ort. kalış (gün)</th><th>Doluluk</th></tr></thead><tbody><tr><td>2024</td><td>83,24 mn</td><td>216,0 mn</td><td>2,60</td><td>%49,59</td></tr><tr><td>2025</td><td>98,98 mn</td><td>252,3 mn</td><td>2,55</td><td>%46,66</td></tr><tr><td>2025 Ocak–Ekim</td><td>85,89 mn</td><td>224,7 mn</td><td>2,62</td><td>%49,58</td></tr><tr><td>2026 Ocak–Ekim</td><td>95,05 mn</td><td>243,5 mn</td><td>2,56</td><td>%47,85</td></tr></tbody></table>
-        <p class="band-note"><b>Ocak–Ekim 2026</b> (2025 aynı döneme göre): geceleme <span class="chg up">▲ +8,4%</span> · tesise geliş <span class="chg up">▲ +10,7%</span></p></div>
-      <div class="stat"><span class="lbl">Yıllara göre tesise geliş ve geceleme, 2000–2025 (milyon)</span>
-        <div class="chart" id="konakChart" data-series='[[2000, 14041768, 39110248], [2001, 16073052, 48847812], [2002, 17680698, 58217743], [2003, 17368526, 56974519], [2004, 20662549, 67956116], [2005, 23294348, 74639458], [2006, 23413355, 67939058], [2008, 24923009, 77720083], [2009, 26526486, 82915574], [2010, 29753966, 98158007], [2011, 33614187, 106505481], [2012, 36183162, 121154085], [2013, 38281260, 122682482], [2014, 40901438, 130029917], [2015, 43359970, 133881306], [2016, 36945637, 112545478], [2017, 43047581, 116227696], [2018, 50344818, 144415267], [2019, 56114377, 159148984], [2020, 27166430, 64804422], [2021, 47281139, 123654711], [2022, 70242410, 185902110], [2023, 77298091, 203187830], [2024, 83243556, 216017715], [2025, 98981217, 252323483]]'></div>
-        <p class="band-note">2022'den itibaren basit belgeli tesisler de seride (kesikli çizgi). 2007 yılı bültende yok.</p></div>
-    </div>
-  </section>
-  </div>
-  <section class="harita" id="harita" aria-labelledby="harita-t">
-    <div class="harita-h" data-yeni="2027-01-09" data-yayim="2026-12-10"><h2 id="harita-t">İllere Göre Konaklama <span class="yeni-b">YENİ · Ekim 2026</span></h2><span class="tag">Kaynak: KTB Bakanlık Belgeli Tesis Konaklama İstatistikleri · Son veri: <b>Ekim 2026</b></span></div>
-    <div class="m-ctrl">
-      <div class="seg" role="group" aria-label="Dönem"><button data-k="per" data-v="k" aria-pressed="true">Ocak–Ekim</button><button data-k="per" data-v="a" aria-pressed="false">Ekim</button></div>
-      <div class="seg" role="group" aria-label="Gösterge"><button data-k="met" data-v="5" aria-pressed="true">Geceleme</button><button data-k="met" data-v="d" aria-pressed="false">Doluluk</button></div>
-      <div class="seg" role="group" aria-label="Kim"><button data-k="kim" data-v="t" aria-pressed="true">Toplam</button><button data-k="kim" data-v="y" aria-pressed="false">Yabancı</button><button data-k="kim" data-v="i" aria-pressed="false">Yerli</button></div>
-      <div class="seg" role="group" aria-label="Renk"><button data-k="mode" data-v="v" aria-pressed="true">Sayı</button><button data-k="mode" data-v="c" aria-pressed="false">Geçen yıla göre değişim</button></div>
-    </div>
-    <div class="m-wrap">
-      <div><svg class="m-svg" viewBox="15 140 1020 455" role="img" aria-label="Türkiye illeri konaklama haritası"></svg><div class="m-legend"></div></div>
-      <div class="m-top"><h3></h3><ol></ol></div>
-    </div>
-    <p class="m-note"><b>Not:</b> İl dağılımı, ziyaretçinin <b>konakladığı tesisin</b> bulunduğu ile göredir; 81 ilin tamamını kapsar ve yalnız Bakanlık belgeli tesisleri sayar. <b>Toplam</b> yabancı ve yerli ziyaretçinin toplamıdır; <b>Yabancı</b> ve <b>Yerli</b> düğmeleri ikisini ayrı gösterir (ilin üzerine gelince üçü birden görünür). <b>Doluluk</b>, Bakanlığın aylık il doluluk oranlarıdır; Ocak–Ekim değeri aylık oranların basit ortalamasıdır. Yabancı ve yerli doluluk toplandığında toplam doluluğu verir. Doluluk sıralamasına yalnız Ocak–Ekim'de 50 binden çok geceleme yapılan iller girer. İlin üzerine gelince tesise geliş ve ortalama kalış süresi de görünür (tesise geliş kişi değil giriş olayıdır). Değişim, geçen yılın aynı dönemine göredir (Ocak–Ekim 2025 ya da Ekim 2025); doluluk için puan farkıdır. İl sınırları: turkey-map-react (MIT lisansı).</p>
-    <div class="m-tip" role="tooltip"></div>
-  </section>
-  <div class="bands">
   <section class="band hav" id="b-hav">
     <div class="band-h"><h2>Antalya Havalimanı Verileri</h2><span class="tag">Son yayımlanan veri: <b>Ekim 2026</b> · <a href="https://www.antalyahavalimani.gov.tr/kurumlar/antalyahavalimani.gov.tr/2026/2026-yili-EKIM--web-sayfasi.pdf">kaynak PDF</a></span></div>
     <div class="band-grid">
@@ -733,7 +734,7 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
     <section id="neden-farkli">
       <h3>TÜİK ile Sınır İstatistikleri neden farklı?</h3>
       <p>İki kurum aynı ziyaretçiyi farklı noktada sayar: Kültür ve Turizm Bakanlığı (Sınır İstatistikleri) <b>girişte</b>, Emniyet'in pasaport kayıtlarından; TÜİK <b>çıkışta</b>, Emniyet sayımı ve sınır kapısı anketleriyle. Yurt dışında ikamet eden vatandaşlar her iki kaynakta da toplamın <b>içindedir</b>; ayrıca eklenmez.</p>
-      <table class="mini wide"><thead><tr><th>Ocak–Eylül 2026</th><th>Sınır (giriş)</th><th>TÜİK (çıkış)</th><th>Fark</th></tr></thead><tbody>
+      <table class="mini wide"><thead><tr><th>Örnek · Ocak–Eylül 2026</th><th>Sınır (giriş)</th><th>TÜİK (çıkış)</th><th>Fark</th></tr></thead><tbody>
         <tr><td>Yabancı</td><td>40.938.498</td><td>40.031.113</td><td>907.385</td></tr>
         <tr><td>Yurt dışında ikamet eden vatandaş</td><td>8.193.564</td><td>8.063.037</td><td>130.527</td></tr>
         <tr class="sum"><td>Toplam</td><td>49.132.062</td><td>48.094.150</td><td>1.037.912</td></tr>
@@ -772,7 +773,7 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
     <section id="seyahat-fark">
       <h3>TÜİK turizm geliri ile TCMB seyahat geliri neden farklı?</h3>
       <p>İkisi de aynı ankete (TÜİK, Çıkış Yapan Ziyaretçiler Araştırması) dayanır ve <b>aynı ziyaretçi sayısını</b> kullanır: EVDS'deki ziyaretçi sayısı TÜİK'in sayısıdır. Gelir rakamları ise farklıdır, çünkü TCMB parayı ödemeler dengesinin kalemlerine göre dağıtır.</p>
-      <table class="mini wide"><thead><tr><th>TÜİK · Turizm geliri ($)</th><th>EVDS (TCMB) · Seyahat geliri ($)</th></tr></thead><tbody>
+      <table class="mini metin"><thead><tr><th>TÜİK · Turizm geliri ($)</th><th>EVDS (TCMB) · Seyahat geliri ($)</th></tr></thead><tbody>
         <tr><td>+ Konaklama, yeme-içme, alışveriş, tur</td><td>+ Konaklama, yeme-içme, alışveriş, tur</td></tr>
         <tr><td>+ Duty free harcamaları (aktarma yolcuları)</td><td>+ Duty free harcamaları (2020'den beri)</td></tr>
         <tr><td>+ Uçuş paraları (THY, SunExpress vb.)</td><td>− Uçuş paraları yok (ödemeler dengesindeki taşımacılık kaleminde)</td></tr>
