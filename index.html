@@ -203,7 +203,9 @@ footer { color: var(--muted); font-size: 12.5px; padding-block: 18px 30px; borde
 .band-grid > .stat { background: var(--panel); padding: 14px 18px; display: grid; gap: 6px; align-content: start; min-width: 0; }
 .stat.full { grid-column: 1 / -1; }
 .tot-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); column-gap: 28px; }
-.tot-card > .lbl, .tot-card > .diff { grid-column: 1 / -1; }
+.tot-card > .lbl, .tot-card > .diff, .tot-card > .tot-not { grid-column: 1 / -1; }
+.donem-b { display: inline-block; margin-left: 6px; padding: 2px 10px; border: 1.5px solid var(--ktb); border-radius: 999px; color: var(--ktb); font-weight: 700; font-size: 13px; letter-spacing: 0; text-transform: none; }
+.tot-not { margin: 8px 0 12px; padding: 10px 14px; border-left: 4px solid var(--ktb); background: var(--ktb-soft, rgba(43,122,120,.09)); font-size: 14px; line-height: 1.5; color: var(--fg); }
 .tot-card .tot-top { border-bottom: 0; padding-bottom: 0; }
 @media (max-width: 760px) { .tot-card { grid-template-columns: 1fr; } .tot-card .tot-top { border-bottom: 1px dashed var(--line); padding-bottom: 8px; } }
 .stat.yeni { background: var(--wait-soft) !important; }
@@ -520,8 +522,16 @@ table.mini td.up { color: var(--up); } table.mini td.down { color: var(--down); 
       <div class="stat yeni" data-yeni="2027-01-24" data-yayim="2026-12-25"><span class="lbl">Yabancı ziyaretçi · Kasım 2026 <span class="yeni-b">YENİ · Kasım 2026</span></span><span class="big" data-n="2706105">2.706.105</span><span class="sub">2025 Kasım: 2.804.705 <span class="chg down">▼ −3,5%</span></span></div>
       <div class="stat yeni" data-yeni="2027-01-24" data-yayim="2026-12-25"><span class="lbl">Ocak–Kasım, ilk 5 ülke <span class="yeni-b">YENİ · Kasım 2026</span></span><table class="mini"><thead><tr><th></th><th>2026</th><th>2025’e göre</th></tr></thead><tbody><tr class=""><td>Rusya</td><td>6,72 mn</td><td class=up>+0,7%</td></tr><tr class=""><td>Almanya</td><td>6,34 mn</td><td class=down>−2,1%</td></tr><tr class=""><td>İngiltere</td><td>3,75 mn</td><td class=down>−10,3%</td></tr><tr class=""><td>İran</td><td>2,86 mn</td><td class=up>+2,4%</td></tr><tr class=""><td>Bulgaristan</td><td>2,46 mn</td><td class=down>−3,7%</td></tr><tr class="sub"><td>Diğer</td><td>26,90 mn</td><td class=down>−1,7%</td></tr><tr class="sum"><td>Toplam</td><td>49,03 mn</td><td class=down>−2,1%</td></tr></tbody></table></div>
       <div class="stat yeni" data-yeni="2027-01-24" data-yayim="2026-12-25"><span class="lbl">Kasım, ilk 5 ülke <span class="yeni-b">YENİ · Kasım 2026</span></span><table class="mini"><thead><tr><th></th><th>2026</th><th>2025’e göre</th></tr></thead><tbody><tr class=""><td>İran</td><td>0,27 mn</td><td class=up>+12,4%</td></tr><tr class=""><td>Almanya</td><td>0,24 mn</td><td class=down>−14,1%</td></tr><tr class=""><td>Rusya</td><td>0,23 mn</td><td class=down>−20,2%</td></tr><tr class=""><td>Bulgaristan</td><td>0,20 mn</td><td class=down>−14,5%</td></tr><tr class=""><td>İngiltere</td><td>0,11 mn</td><td class=down>−12,6%</td></tr><tr class="sub"><td>Diğer</td><td>1,65 mn</td><td class=up>+1,1%</td></tr><tr class="sum"><td>Toplam</td><td>2,71 mn</td><td class=down>−3,5%</td></tr></tbody></table></div>
+      <div class="stat full tot-card" data-donem-toplam="2026-09"><span class="lbl">Gurbetçiler dahil toplam ziyaretçi <span class="donem-b">Ocak–Eylül 2026</span></span>
+        <div class="tot-not" data-kosul="donem"><b>Bu toplam Eylül sonuna kadardır; yukarıdaki yabancı sayısı ise Kasım'ı da içerir.</b> Gurbetçi sayıları üç ayda bir açıklanır: Ekim–Aralık verisi TÜİK'in <b>29.01.2027</b> çeyrek bülteninden sonra eklenecek. <a href="#gurbetci">Neden?</a></div>
+        <div class="tot-top"><span class="big" data-n="49132062">49.132.062</span><span class="sub">toplam · Ocak–Eylül 2025'e göre <span class="chg down">▼ −1,7%</span></span></div>
+        <div class="split3">
+          <div><span class="mid" data-n="40938498">40.938.498</span><span class="sub">Yabancı · %83,3 <span class="chg down">▼ −1,5%</span></span></div>
+          <div class="op">+</div>
+          <div><span class="mid" data-n="8193564">8.193.564</span><span class="sub">Gurbetçi (yurt dışında ikamet eden vatandaş) · %16,7 <span class="chg down">▼ −2,7%</span></span></div>
+        </div>
+        <div class="diff"><a href="#neden-farkli">TÜİK ile rakamlar neden farklı?</a></div></div>
     </div>
-    <p class="band-note" data-donem-toplam="2026-09">Gurbetçiler dahil toplam ziyaretçi, Ocak–Eylül 2026: <b>49,1 milyon</b> (2025'in aynı dönemine göre <span class="chg down">▼ −1,7%</span>) · <a href="#neden-farkli">TÜİK ile rakamlar neden farklı?</a></p>
   </section>
   <section class="band ktb" id="b-il">
     <div class="band-h"><h2>Sınır İstatistikleri · İllere Göre</h2><span class="tag">Son veri: <b>Kasım 2026</b> · <a href="https://yigm.ktb.gov.tr/Eklenti/156234,kasim-2026-haber-bultenixls.XLS?0">bülten</a></span></div>
@@ -994,7 +1004,7 @@ const DOL={"1":{"dk6":[3.11,33.07,36.17],"dk5":[3.41,32.3,35.71],"da6":[3.79,38.
   var sonYayim = ''; document.querySelectorAll('[data-yeni][data-yayim]').forEach(function (n) { if (n.dataset.yayim > sonYayim) sonYayim = n.dataset.yayim; });
   document.querySelectorAll('[data-yeni]').forEach(function (n) { if ((n.dataset.yayim && n.dataset.yayim < sonYayim) || Date.now() > new Date(n.dataset.yeni + 'T23:59:00+03:00').getTime()) { n.classList.remove('yeni'); var b = n.querySelector('.yeni-b'); if (b) b.remove(); if (n.classList.contains('band-alert')) n.style.display = 'none'; } });
   /* Uyarı satırı tarihe değil veriye bağlı: toplamın dönemi yabancının döneminden gerideyse görünür, eşitlenince kalkar. Her güncellemede data-donem-toplam ve data-donem-yabanci (YYYY-AA) yenilenir. */
-  (function () { var a = document.querySelector('.band-alert[data-kosul="donem"]'); if (!a) return; var t = document.querySelector('[data-donem-toplam]'), y = document.querySelector('[data-donem-yabanci]'); if (!t || !y || t.dataset.donemToplam >= y.dataset.donemYabanci) a.style.display = 'none'; })();
+  (function () { var a = document.querySelectorAll('[data-kosul="donem"]'); if (!a.length) return; var t = document.querySelector('[data-donem-toplam]'), y = document.querySelector('[data-donem-yabanci]'); if (!t || !y || t.dataset.donemToplam >= y.dataset.donemYabanci) a.forEach(function (n) { n.style.display = 'none'; }); })();
   document.querySelectorAll('.sec-head .next[data-date]').forEach(function (n) { var d = new Date(n.dataset.date + 'T11:00:00+03:00'); if (Date.now() > d.getTime()) { n.classList.add('gecti'); n.innerHTML = n.innerHTML.replace('Sıradaki yayın:', 'Takvime göre yayımlandı:') + ' · sitede güncellenecek'; } });
 
   /* ---------- TÜİK son 3 yıl: dönem toplamı ve son çeyrek ---------- */
